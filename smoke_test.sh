@@ -216,12 +216,18 @@ step "Running the daily analysis"
 compose run --rm daily-analysis --once || fail "daily analysis exited with an error"
 pass "daily analysis exited with 0"
 # the scheduler of the stack may have aggregated the image first; either way,
-# there must be one result row: one black rat with the confidence of the mock
-wait_for_sql "daily result: 1 black rat, avg confidence 0.87, 1 image" \
-  "SELECT string_agg(t.genus || ' ' || t.species || '|' || r.taxonomy_count || '|'
-          || round(r.avg_confidence::numeric, 2) || '|' || r.image_count, ';')
-   FROM daily_analysis_result r JOIN taxonomy t ON t.id = r.taxonomy_id" \
-  "Rattus rattus|1|0.87|1"
+# there must be one result row with one event: one black rat with the confidence of
+# the mock, in a day with 1 analyzed image
+wait_for_sql "daily result: 1 event of 1 black rat, avg confidence 0.87, 1 image" \
+  "SELECT string_agg(t.genus || ' ' || t.species || '|' || r.event_count || '|'
+          || e.max_n || '|' || round(e.avg_confidence::numeric, 2) || '|'
+          || d.image_count, ';')
+   FROM daily_analysis_result r
+   JOIN analysis_day d ON d.id = r.analysis_day_id
+   JOIN event e ON e.analysis_day_id = r.analysis_day_id
+     AND e.det_model_id = r.det_model_id AND e.taxonomy_id = r.taxonomy_id
+   JOIN taxonomy t ON t.id = r.taxonomy_id" \
+  "Rattus rattus|1|1|0.87|1"
 wait_for_sql "image marked as analyzed" \
   "SELECT count(*) FROM image_capture WHERE analyzed_at IS NOT NULL" "1"
 
