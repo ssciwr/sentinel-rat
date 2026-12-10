@@ -68,7 +68,7 @@ Docker Compose will:
 2. Run the one-shot `db-init` service, which creates the database schema and loads the required **seed data** (reference data such as cameras and taxonomy, from `seed_db.py`), then exits
 3. Start the `sentinel-rat-dashboard`, `sentinel-rat-ml-pipeline`, `sentinel-rat-pipeline` and `daily-analysis` services (they wait for `db-init` to finish so the schema and seed data exist first)
 4. The `sentinel-rat-pipeline` service will start watching the watch folder for new images
-5. The `daily-analysis` service aggregates the detections of each past day into the `daily_analysis_result` table, every night at `ANALYSIS_TIME` in the timezone `ANALYSIS_TZ` (see below)
+5. The `daily-analysis` service aggregates the detections of each past day (from `ANALYSIS_TIME` to `ANALYSIS_TIME`, by default noon to noon, so that a whole night falls into one day) into the `daily_analysis_result` table, every day at `ANALYSIS_TIME` in the timezone `ANALYSIS_TZ` (see below). A day is named after the date it starts on: with the defaults, day `2026-12-10` covers the images captured from 2026-12-10 12:00 to 2026-12-11 12:00, and is aggregated by the run at noon on 2026-12-11 (see the README of `sentinel-rat-pipeline` for more examples)
 
 > [!NOTE]
 > The images of each camera are stored in a sub-folder of the watch folder named after the camera (e.g. `watched-images/hd-zoo-01/...jpg` → camera `hd-zoo-01`). The watcher resolves the camera of each image as follows:
@@ -89,12 +89,13 @@ This runs the one-shot `load-sample-data` service (defined in `sample_data.py`),
 
 ### Optional: run the daily analysis by hand
 
-The `daily-analysis` service runs on its own every night. To run it once by hand, e.g. after a downtime or to rebuild a day:
+The `daily-analysis` service runs on its own every day. To run it once by hand, e.g. after a downtime or to rebuild a day:
 
 ```bash
 # aggregate all past days that have images not aggregated yet
 docker compose run --rm daily-analysis --once
-# aggregate one day (in ANALYSIS_TZ); --recompute rebuilds it from all its images
+# aggregate one day: with the defaults, 2026-10-01 12:00 to 2026-10-02 12:00 (in
+# ANALYSIS_TZ); --recompute rebuilds it from all its images
 docker compose run --rm daily-analysis --date 2026-10-01 --recompute
 # rebuild all past days with the thresholds in .env; run `docker compose up -d` first,
 # so that the running services use the new thresholds as well
@@ -106,7 +107,7 @@ Without Docker Compose, use `docker run` with the pipeline image on the network 
 ```bash
 docker run --rm --network sentinel-rat_sentinel-rat-net \
   -e DATABASE_URL=postgresql+psycopg://sentinel_user:sentinel_pass@db:5432/sentinel_db \
-  -e ANALYSIS_TZ=Asia/Colombo \
+  -e ANALYSIS_TZ=Europe/Berlin \
   sentinel-rat-pipeline:local python -m sentinel_rat_pipeline.daily_analysis --once
 ```
 
@@ -149,8 +150,8 @@ See `.env.example`. Key variables:
 - `DEFAULT_CAMERA_NAME` (camera of images directly in the watch folder without a `device_id` in their metadata, default `hd-zoo-01`)
 - `DASHBOARD_PORT`
 - `DATABASE_URL`
-- `ANALYSIS_TZ` (timezone in which a day of the daily analysis starts and ends, default `Asia/Colombo`)
-- `ANALYSIS_TIME` (local time at which the daily analysis runs every night, default `00:00`)
+- `ANALYSIS_TZ` (timezone in which a day of the daily analysis starts and ends, default `Europe/Berlin`)
+- `ANALYSIS_TIME` (local time at which the daily analysis runs every day, default `12:00`; each run covers the day since the previous run, so it is also when a day starts and ends; passed to both the dashboard and the daily analysis)
 - `DET_CONF_THRESHOLD`, `CLAS_CONF_THRESHOLD` (results of all detection and classification models below these confidence thresholds are left out of the daily analysis, `0` to `1`, default `0`, which keeps all results)
 
 ## What to expect with the scaffolded code (will be replaced with the actual implementation)
