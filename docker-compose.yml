@@ -114,8 +114,9 @@ services:
     networks:
       - sentinel-rat-net
 
-  # Scheduler of the daily analysis: aggregates the detections of each past day
-  # into daily_analysis_result every day at ANALYSIS_TIME (in ANALYSIS_TZ, by
+  # Scheduler of the daily analysis: groups the detections of each past day into
+  # events (tables analysis_day, event and daily_analysis_result, see the README
+  # of sentinel-rat-dashboard) every day at ANALYSIS_TIME (in ANALYSIS_TZ, by
   # default noon); each run covers the day since the previous run, from
   # ANALYSIS_TIME to ANALYSIS_TIME, so that a whole night is one day,
   # and once at startup to catch up on days missed while it was not running.
@@ -132,6 +133,9 @@ services:
       ANALYSIS_TIME: ${ANALYSIS_TIME:-12:00}
       DET_CONF_THRESHOLD: ${DET_CONF_THRESHOLD:-0}
       CLAS_CONF_THRESHOLD: ${CLAS_CONF_THRESHOLD:-0}
+      # how images are grouped into events; must match the dashboard's
+      EVENT_GAP_SECONDS: ${EVENT_GAP_SECONDS:-1800}
+      SINGLE_IMAGE_EVENT_LENGTH_SECONDS: ${SINGLE_IMAGE_EVENT_LENGTH_SECONDS:-30}
       # exists while the last daily analysis succeeded, so a failing run shows
       # as unhealthy (see health.py of sentinel-rat-pipeline)
       HEALTH_FILE: /tmp/healthy
@@ -164,10 +168,13 @@ services:
       ANALYSIS_TZ: ${ANALYSIS_TZ:-Europe/Berlin}
       # the boundary of an analysis day
       ANALYSIS_TIME: ${ANALYSIS_TIME:-12:00}
-      # a correction keeps the thresholds stored in the daily analysis rows; these
-      # are only used if its camera and day has no rows yet
+      # a correction keeps the thresholds stored in the analysis day of its camera
+      # and day; these are only used if it has none yet
       DET_CONF_THRESHOLD: ${DET_CONF_THRESHOLD:-0}
       CLAS_CONF_THRESHOLD: ${CLAS_CONF_THRESHOLD:-0}
+      # a correction rebuilds the events of its camera and day with these
+      EVENT_GAP_SECONDS: ${EVENT_GAP_SECONDS:-1800}
+      SINGLE_IMAGE_EVENT_LENGTH_SECONDS: ${SINGLE_IMAGE_EVENT_LENGTH_SECONDS:-30}
     healthcheck:
       test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:3838/"]
       interval: 10s

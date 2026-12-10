@@ -68,7 +68,7 @@ Docker Compose will:
 2. Run the one-shot `db-init` service, which creates the database schema and loads the required **seed data** (reference data such as cameras and taxonomy, from `seed_db.py`), then exits
 3. Start the `sentinel-rat-dashboard`, `sentinel-rat-ml-pipeline`, `sentinel-rat-pipeline` and `daily-analysis` services (they wait for `db-init` to finish so the schema and seed data exist first)
 4. The `sentinel-rat-pipeline` service will start watching the watch folder for new images
-5. The `daily-analysis` service aggregates the detections of each past day (from `ANALYSIS_TIME` to `ANALYSIS_TIME`, by default noon to noon, so that a whole night falls into one day) into the `daily_analysis_result` table, every day at `ANALYSIS_TIME` in the timezone `ANALYSIS_TZ` (see below). A day is named after the date it starts on: with the defaults, day `2026-12-10` covers the images captured from 2026-12-10 12:00 to 2026-12-11 12:00, and is aggregated by the run at noon on 2026-12-11 (see the README of `sentinel-rat-pipeline` for more examples)
+5. The `daily-analysis` service groups the detections of each past day (from `ANALYSIS_TIME` to `ANALYSIS_TIME`, by default noon to noon, so that a whole night falls into one day) into **events** (images of a species at most `EVENT_GAP_SECONDS` apart, see below), and stores them in the `analysis_day`, `event` and `daily_analysis_result` tables, every day at `ANALYSIS_TIME` in the timezone `ANALYSIS_TZ` (see below). A day is named after the date it starts on: with the defaults, day `2026-12-10` covers the images captured from 2026-12-10 12:00 to 2026-12-11 12:00, and is aggregated by the run at noon on 2026-12-11 (see the README of `sentinel-rat-pipeline` for more examples)
 
 > [!NOTE]
 > The images of each camera are stored in a sub-folder of the watch folder named after the camera (e.g. `watched-images/hd-zoo-01/...jpg` → camera `hd-zoo-01`). The watcher resolves the camera of each image as follows:
@@ -97,8 +97,8 @@ docker compose run --rm daily-analysis --once
 # aggregate one day: with the defaults, 2026-10-01 12:00 to 2026-10-02 12:00 (in
 # ANALYSIS_TZ); --recompute rebuilds it from all its images
 docker compose run --rm daily-analysis --date 2026-10-01 --recompute
-# rebuild all past days with the thresholds in .env; run `docker compose up -d` first,
-# so that the running services use the new thresholds as well
+# rebuild all past days with the thresholds and event settings in .env; run
+# `docker compose up -d` first, so that the running services use them as well
 docker compose run --rm daily-analysis --recompute-all
 ```
 
@@ -153,6 +153,7 @@ See `.env.example`. Key variables:
 - `ANALYSIS_TZ` (timezone in which a day of the daily analysis starts and ends, default `Europe/Berlin`)
 - `ANALYSIS_TIME` (local time at which the daily analysis runs every day, default `12:00`; each run covers the day since the previous run, so it is also when a day starts and ends; passed to both the dashboard and the daily analysis)
 - `DET_CONF_THRESHOLD`, `CLAS_CONF_THRESHOLD` (results of all detection and classification models below these confidence thresholds are left out of the daily analysis, `0` to `1`, default `0`, which keeps all results)
+- `EVENT_GAP_SECONDS` (images of a species at most this many seconds apart belong to the same event of the daily analysis, default `1800`, 30 minutes) and `SINGLE_IMAGE_EVENT_LENGTH_SECONDS` (duration of an event whose images were all taken at the same time, e.g. an event of one image, default `30`); passed to both the dashboard and the daily analysis, which refuses to start if they differ. After changing them, or the thresholds, rebuild the past days with `--recompute-all` (see above)
 
 ## What to expect with the scaffolded code (will be replaced with the actual implementation)
 
@@ -171,7 +172,12 @@ The database is PostgreSQL with PostGIS enabled. Its schema is defined in `src/d
 | `species_classification` | Species of a detection, with confidence | `sentinel-rat-pipeline` |
 | `detection_correction`, `classification_correction` | Corrections of detections and species made by users | `sentinel-rat-dashboard` |
 | `app_user` | Dashboard users | `sentinel-rat-dashboard` |
-| `daily_analysis_result` | Count of each species per camera, day and detection model, with average classification confidence, confidence thresholds and image count | `daily-analysis`; `sentinel-rat-dashboard` rebuilds a day when a user corrects it |
+| `analysis_day` | One row per camera and day that was analyzed, with the confidence thresholds used and the number of analyzed images | `daily-analysis`; `sentinel-rat-dashboard` rebuilds a day when a user corrects it |
+| `event` | Events: images of a species at most `EVENT_GAP_SECONDS` apart, per camera, day and detection model, with start, end, duration, number of images, MaxN (`max_n`) and average classification confidence | the same |
+| `daily_analysis_result` | The events of each species per camera, day and detection model, summarized: number of events, total duration, most active and most busy event | the same |
+
+> [!IMPORTANT]
+> `db-init` creates missing tables but doesn't change existing ones. A database created before the `analysis_day` and `event` tables still has the old columns of `daily_analysis_result`. Recreate it (`docker compose down -v`, which deletes all data), or drop the `daily_analysis_result` table, then start the stack again and rebuild the results of all days with `docker compose run --rm daily-analysis --recompute-all`.
 
 ### 2. ML pipeline mock output
 
