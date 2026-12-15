@@ -147,6 +147,8 @@ See `.env.example`. Key variables:
 - `PIPELINE_PORT`
 - `WATCH_FOLDER_DOCKER` (watch folder path inside the Docker container)
 - `WATCH_FOLDER_HOST` (watch folder path on the host machine)
+- `MODELS_FOLDER_HOST` (folder on the host machine for the models of the ML pipeline, mounted at `/models` in the container, default `../sentinel-rat-models`; downloaded models are kept there, also after `docker compose down -v`. Create it before the first start, otherwise Docker creates it as root)
+- `DETECTOR_CONFIG`, `CLASSIFIER_CONFIG` (model config files of the ML pipeline, as paths inside the container, default: the SpeciesNet configs built into the image; use `/models/<file>.yaml` for a config file in `MODELS_FOLDER_HOST`)
 - `DEFAULT_CAMERA_NAME` (camera of images directly in the watch folder without a `device_id` in their metadata, default `hd-zoo-01`)
 - `DASHBOARD_PORT`
 - `DATABASE_URL`
@@ -155,7 +157,7 @@ See `.env.example`. Key variables:
 - `DET_CONF_THRESHOLD`, `CLAS_CONF_THRESHOLD` (results of all detection and classification models below these confidence thresholds are left out of the daily analysis, `0` to `1`, default `0`, which keeps all results)
 - `EVENT_GAP_SECONDS` (images of a species at most this many seconds apart belong to the same event of the daily analysis, default `1800`, 30 minutes) and `SINGLE_IMAGE_EVENT_LENGTH_SECONDS` (duration of an event whose images were all taken at the same time, e.g. an event of one image, default `30`); passed to both the dashboard and the daily analysis, which refuses to start if they differ. After changing them, or the thresholds, rebuild the past days with `--recompute-all` (see above)
 
-## What to expect with the scaffolded code (will be replaced with the actual implementation)
+## What to expect
 
 ### 1. Database schema
 
@@ -177,27 +179,69 @@ The database is PostgreSQL with PostGIS enabled. Its schema is defined in `src/d
 | `daily_analysis_result` | The events of each species per camera, day and detection model, summarized: number of events, total duration, most active and most busy event | the same |
 
 > [!IMPORTANT]
-> `db-init` creates missing tables but doesn't change existing ones. A database created before the `analysis_day` and `event` tables still has the old columns of `daily_analysis_result`. Recreate it (`docker compose down -v`, which deletes all data), or drop the `daily_analysis_result` table, then start the stack again and rebuild the results of all days with `docker compose run --rm daily-analysis --recompute-all`.
+> `db-init` creates missing tables but doesn't change existing ones. If data model is updated, recreate database (`docker compose down -v`, which deletes all data), then start the stack again and rebuild the results of all days with `docker compose run --rm daily-analysis --recompute-all`.
 
-### 2. ML pipeline mock output
+### 2. ML pipeline service
 
-Given any image, the ML pipeline returns the same mock output for testing purposes (defined in `src/ml_pipeline/services/` of [sentinel-rat-ml-pipeline](https://github.com/ssciwr/sentinel-rat-ml-pipeline)):
+`sentinel-rat-ml-pipeline` detects objects in each image and classifies the species of every detected `animal`. The `pipeline` service calls it at `POST /api/v1/analyze`.
 
-| Detection (model `megadetector` v5a) | Confidence | Bounding box (`x_min`, `y_min`, `x_max`, `y_max`) | Species (model `rodent-classifier` 0.1) |
-|-----------|------------|--------------|---------|
-| `animal` | 0.92 | 0.1, 0.2, 0.4, 0.5 | black rat (*Rattus rattus*), 0.87; brown rat (*Rattus norvegicus*), 0.1 |
-| `person` | 0.81 | 0.6, 0.1, 0.9, 0.95 | — (only `animal` detections are classified) |
+**Input**: image paths relative to the watch folder.
+
+```json
+{"image_paths": ["hd-zoo-01/image1.jpg"]}
+```
+
+**Output**: one result per image that could be read, with the models used and the detections (example values). Unreadable images are left out.
+
+```json
+{
+  "results": [
+    {
+      "image_path": "hd-zoo-01/image1.jpg",
+      "detection_model": {"name": "speciesnet-detector", "version": "v4.0.3b", "description": "..."},
+      "classification_model": {"name": "speciesnet-classifier", "version": "v4.0.3a", "description": "..."},
+      "detections": [
+        {
+          "detected_class": "animal",
+          "confidence": 0.92,
+          "bbox": {"x_min": 0.1, "y_min": 0.2, "x_max": 0.4, "y_max": 0.5},
+          "classifications": [
+            {
+              "kingdom": null, "phylum": null, "class_name": null, "order": null, "family": null,
+              "genus": "Rattus", "species": "rattus", "common_name": "black rat",
+              "confidence": 0.87
+            }
+          ]
+        },
+        {
+          "detected_class": "human",
+          "confidence": 0.81,
+          "bbox": {"x_min": 0.6, "y_min": 0.1, "x_max": 0.9, "y_max": 0.95},
+          "classifications": []
+        }
+      ]
+    }
+  ]
+}
+```
+
+- `bbox`: corners relative to the image size (0 to 1).
+- `classifications`: species candidates, most likely first. If no species is confident enough, a higher level (e.g. genus or family) is returned, with `null` for the lower ones. Empty for detections other than `animal`.
+
+The detector and classifier are set by the model config files named in `DETECTOR_CONFIG` and `CLASSIFIER_CONFIG` (see [Environment variables](#environment-variables)), by default SpeciesNet. They are loaded, and downloaded into `MODELS_FOLDER_HOST` if needed, on the first request, which can therefore take a while.
+
+See the [README of sentinel-rat-ml-pipeline](https://github.com/ssciwr/sentinel-rat-ml-pipeline#readme) for the full API, the supported models and their configuration.
 
 ### 3. Dashboard display
 
-`sentinel-rat-dashboard` renders results from the database. The Shiny app displays results in a table. For example, if the ML pipeline returns the mock output above, the dashboard will display:
+`sentinel-rat-dashboard` renders results from the database. The Shiny app displays results in a table. For example, if the ML pipeline returns the example output above, the dashboard will display:
 
 >SENTINEL-RAT Dashboard
 >
 >| id |	image_capture_id | det_model_id | created_at | confidence | bbox | detected_class | species | species_confidence | role |
 >| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 >| 1 | 1 | 1| 2026-10-28 14:54:02.802789 | 0.92 | x_max: 0.4, x_min: 0.1, y_max: 0.5, y_min: 0.2 | animal | black rat | 0.87 | not assessed |
->| 2 | 1 | 1 | 2026-10-28 14:54:02.802789 | 0.81 | x_max: 0.9, x_min: 0.6, y_max: 0.95, y_min: 0.1 | person | NA | NA | NA |
+>| 2 | 1 | 1 | 2026-10-28 14:54:02.802789 | 0.81 | x_max: 0.9, x_min: 0.6, y_max: 0.95, y_min: 0.1 | human | NA | NA | NA |
 
 ---
 
