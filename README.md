@@ -127,7 +127,7 @@ docker run --rm --network sentinel-rat_sentinel-rat-net \
   | `daily-analysis` | the last daily analysis succeeded (see its logs if not) |
   | `sentinel-rat-dashboard` | the app answers on its port |
 
-  An unhealthy service is not restarted automatically; check its logs with `docker compose logs <service>`.
+  A service that crashes is restarted automatically, also after a reboot of the server (if Docker starts at boot), unless it was stopped with `docker compose stop`. A service that runs but is unhealthy is not restarted; check its logs with `docker compose logs <service>`. Docker keeps at most 50 MB of logs per service.
 
 ### Step 4: Stop the stack
 

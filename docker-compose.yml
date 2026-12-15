@@ -1,3 +1,11 @@
+# limit the logs of the long-running services, which Docker keeps without limit by
+# default: at most 5 files of 10 MB per service, the oldest is deleted first
+x-logging: &limited-logs
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
 services:
   db:
     image: postgis/postgis:17-3.5
@@ -18,6 +26,8 @@ services:
       interval: 2s
       timeout: 5s
       retries: 5
+    restart: unless-stopped
+    logging: *limited-logs
     networks:
       - sentinel-rat-net
 
@@ -82,6 +92,8 @@ services:
       timeout: 10s
       retries: 3
       start_period: 10s
+    restart: unless-stopped
+    logging: *limited-logs
     networks:
       - sentinel-rat-net
 
@@ -102,6 +114,8 @@ services:
       BATCH_WINDOW_SECONDS: ${BATCH_WINDOW_SECONDS:-60}
       MAX_BATCH_SIZE: ${MAX_BATCH_SIZE:-50}
       ML_TIMEOUT_SECONDS: ${ML_TIMEOUT_SECONDS:-1800}
+      RETRY_DELAY_SECONDS: ${RETRY_DELAY_SECONDS:-300}
+      MAX_RETRIES: ${MAX_RETRIES:-5}
       PROCESS_BACKLOG: ${PROCESS_BACKLOG:-true}
       FORCE_DELETE_IMAGE_IN_DB: ${FORCE_DELETE_IMAGE_IN_DB:-false}
       # exists while the watcher runs (see health.py of sentinel-rat-pipeline)
@@ -121,6 +135,8 @@ services:
         condition: service_healthy
       db-init:
         condition: service_completed_successfully
+    restart: unless-stopped
+    logging: *limited-logs
     networks:
       - sentinel-rat-net
 
@@ -162,6 +178,7 @@ services:
       db-init:
         condition: service_completed_successfully
     restart: unless-stopped
+    logging: *limited-logs
     networks:
       - sentinel-rat-net
 
@@ -197,6 +214,8 @@ services:
         condition: service_healthy
       db-init:
         condition: service_completed_successfully
+    restart: unless-stopped
+    logging: *limited-logs
     networks:
       - sentinel-rat-net
 
