@@ -101,6 +101,7 @@ services:
       ML_PIPELINE_URL: http://sentinel-rat-ml-pipeline:8000
       BATCH_WINDOW_SECONDS: ${BATCH_WINDOW_SECONDS:-60}
       MAX_BATCH_SIZE: ${MAX_BATCH_SIZE:-50}
+      ML_TIMEOUT_SECONDS: ${ML_TIMEOUT_SECONDS:-1800}
       PROCESS_BACKLOG: ${PROCESS_BACKLOG:-true}
       FORCE_DELETE_IMAGE_IN_DB: ${FORCE_DELETE_IMAGE_IN_DB:-false}
       # exists while the watcher runs (see health.py of sentinel-rat-pipeline)

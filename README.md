@@ -151,6 +151,7 @@ See `.env.example`. Key variables:
 - `WATCH_FOLDER_HOST` (watch folder path on the host machine)
 - `MODELS_FOLDER_HOST` (folder on the host machine for the models of the ML pipeline, mounted at `/models` in the container, default `../sentinel-rat-models`; downloaded models are kept there, also after `docker compose down -v`. Create it before the first start, otherwise Docker creates it as root)
 - `DETECTOR_CONFIG`, `CLASSIFIER_CONFIG` (model config files of the ML pipeline, as paths inside the container, default: the SpeciesNet configs built into the image; use `/models/<file>.yaml` for a config file in `MODELS_FOLDER_HOST`)
+- `ML_TIMEOUT_SECONDS` (seconds the pipeline waits for the results of one request to the ML pipeline, i.e. of up to `MAX_BATCH_SIZE` images, default `1800`; increase it, or decrease `MAX_BATCH_SIZE`, if the logs of `sentinel-rat-pipeline` show a timeout)
 - `DEFAULT_CAMERA_NAME` (camera of images directly in the watch folder without a `device_id` in their metadata, default `hd-zoo-01`)
 - `DASHBOARD_PORT`
 - `DASHBOARD_USER`, `DASHBOARD_PASSWORD` (login of the first dashboard user, created at startup if it doesn't exist yet; username default `admin`, letters and numbers only; password at least 12 characters, set by `setup.sh`; no user is created if it is empty. Changing the password here later doesn't change it in the database)

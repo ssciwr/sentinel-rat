@@ -105,6 +105,9 @@ DASHBOARD_PORT=${SMOKE_DASHBOARD_PORT:-18501}
 WATCH_FOLDER_HOST=$WATCH_DIR
 MODELS_FOLDER_HOST=$MODELS_DIR
 BATCH_WINDOW_SECONDS=2
+# shorter than TIMEOUT: if the ML pipeline is too slow, sentinel-rat-pipeline gives up
+# and logs the reason before this test fails and prints the logs
+ML_TIMEOUT_SECONDS=$((TIMEOUT - 20))
 EOF
 
 # --- extract values from the environment file ---
