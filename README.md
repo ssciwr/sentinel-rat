@@ -38,22 +38,24 @@ No local Python, R, or conda installation is required. Everything runs inside Do
 
 ### Step 1: Setup the environment
 
-Clone the repository and run the setup script `setup.sh` from the `sentinel-rat` directory to initialize the environment with the specified watch folder path.
+Clone the repository and run the setup script `setup.sh` from the `sentinel-rat` directory to initialize the environment with the paths of the watch folder and, optionally, of the folder for the models of the ML pipeline.
 
-**Note**: the watch folder path must be an absolute path or a relative path from the `sentinel-rat` directory.
+**Note**: both paths must be absolute paths or relative paths from the `sentinel-rat` directory.
 
 ```bash
 git clone https://github.com/ssciwr/sentinel-rat.git
 cd sentinel-rat
-./setup.sh /path/to/your/watch/folder
+./setup.sh /path/to/your/watch/folder /path/to/your/models/folder
 ```
 
 The setup script will:
 
+* create the models folder if it doesn't exist, and link `../sentinel-rat-models` to it (without a second path, `../sentinel-rat-models` is a normal folder)
+* ask for the password of the first dashboard user (`admin`), at least 12 characters; if `.env` already has one, press Enter to keep it
 * clone other repositories (ML pipeline, dashboard, and orchestration pipeline)
-* create a `.env` inside `sentinel-rat` folder file with the `WATCH_FOLDER_HOST` pointing to the given path
+* create a `.env` inside `sentinel-rat` folder file with the `WATCH_FOLDER_HOST` pointing to the given path, the `MODELS_FOLDER_HOST` and the `DASHBOARD_PASSWORD`
     * This is a Docker Compose config file with key-value pairs for environment variables
-    * You can edit `.env` later if you want to change ports, passwords, or the watch folder path
+    * You can edit `.env` later if you want to change ports or the watch folder path
 
 ### Step 2: Start all services
 
@@ -65,7 +67,7 @@ docker compose up --build
 
 Docker Compose will:
 1. Start PostgreSQL 17 and wait for it to be healthy
-2. Run the one-shot `db-init` service, which creates the database schema and loads the required **seed data** (reference data such as cameras and taxonomy, from `seed_db.py`), then exits
+2. Run the one-shot `db-init` service, which creates the database schema and loads the required **seed data** (reference data such as cameras and taxonomy, and the first dashboard user, from `seed_db.py`), then exits
 3. Start the `sentinel-rat-dashboard`, `sentinel-rat-ml-pipeline`, `sentinel-rat-pipeline` and `daily-analysis` services (they wait for `db-init` to finish so the schema and seed data exist first)
 4. The `sentinel-rat-pipeline` service will start watching the watch folder for new images
 5. The `daily-analysis` service groups the detections of each past day (from `ANALYSIS_TIME` to `ANALYSIS_TIME`, by default noon to noon, so that a whole night falls into one day) into **events** (images of a species at most `EVENT_GAP_SECONDS` apart, see below), and stores them in the `analysis_day`, `event` and `daily_analysis_result` tables, every day at `ANALYSIS_TIME` in the timezone `ANALYSIS_TZ` (see below). A day is named after the date it starts on: with the defaults, day `2026-12-10` covers the images captured from 2026-12-10 12:00 to 2026-12-11 12:00, and is aggregated by the run at noon on 2026-12-11 (see the README of `sentinel-rat-pipeline` for more examples)
@@ -151,6 +153,7 @@ See `.env.example`. Key variables:
 - `DETECTOR_CONFIG`, `CLASSIFIER_CONFIG` (model config files of the ML pipeline, as paths inside the container, default: the SpeciesNet configs built into the image; use `/models/<file>.yaml` for a config file in `MODELS_FOLDER_HOST`)
 - `DEFAULT_CAMERA_NAME` (camera of images directly in the watch folder without a `device_id` in their metadata, default `hd-zoo-01`)
 - `DASHBOARD_PORT`
+- `DASHBOARD_USER`, `DASHBOARD_PASSWORD` (login of the first dashboard user, created at startup if it doesn't exist yet; username default `admin`, letters and numbers only; password at least 12 characters, set by `setup.sh`; no user is created if it is empty. Changing the password here later doesn't change it in the database)
 - `DATABASE_URL`
 - `ANALYSIS_TZ` (timezone in which a day of the daily analysis starts and ends, default `Europe/Berlin`)
 - `ANALYSIS_TIME` (local time at which the daily analysis runs every day, default `12:00`; each run covers the day since the previous run, so it is also when a day starts and ends; passed to both the dashboard and the daily analysis)
@@ -173,7 +176,7 @@ The database is PostgreSQL with PostGIS enabled. Its schema is defined in `src/d
 | `object_detection` | Detections of an image: bounding box, class and confidence | `sentinel-rat-pipeline` |
 | `species_classification` | Species of a detection, with confidence | `sentinel-rat-pipeline` |
 | `detection_correction`, `classification_correction` | Corrections of detections and species made by users | `sentinel-rat-dashboard` |
-| `app_user` | Dashboard users | `sentinel-rat-dashboard` |
+| `app_user` | Dashboard users | `db-init` (first user); `sentinel-rat-dashboard` |
 | `analysis_day` | One row per camera and day that was analyzed, with the confidence thresholds used and the number of analyzed images | `daily-analysis`; `sentinel-rat-dashboard` rebuilds a day when a user corrects it |
 | `event` | Events: images of a species at most `EVENT_GAP_SECONDS` apart, per camera, day and detection model, with start, end, duration, number of images, MaxN (`max_n`) and average classification confidence | the same |
 | `daily_analysis_result` | The events of each species per camera, day and detection model, summarized: number of events, total duration, most active and most busy event | the same |
