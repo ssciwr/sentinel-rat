@@ -16,7 +16,7 @@ import logging
 from dashboard.db import camera_crud, taxonomy_crud
 from dashboard.db.data_model import Camera, Taxonomy
 from dashboard.db.database import SessionLocal
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 logging.basicConfig(level=logging.INFO)
@@ -55,8 +55,9 @@ def seed_cameras(session: Session) -> None:
         logger.info("Seeded camera %s (id=%s)", created.name, created.id)
 
 
-# Species to ensure exist. A species is identified by genus and species, like the
-# pipeline does when it stores a classification, so the pipeline reuses these rows.
+# Species to ensure exist. A species is identified by genus and species, ignoring
+# upper and lower case, like the pipeline does when it stores a classification, so
+# the pipeline reuses these rows.
 TAXONOMY: list[dict] = [
     {
         "kingdom": "Animalia",
@@ -77,8 +78,8 @@ def seed_taxonomy(session: Session) -> None:
         name = f"{taxon['genus']} {taxon['species']}"
         existing = session.scalars(
             select(Taxonomy).where(
-                Taxonomy.genus == taxon["genus"],
-                Taxonomy.species == taxon["species"],
+                func.lower(Taxonomy.genus) == taxon["genus"].lower(),
+                func.lower(Taxonomy.species) == taxon["species"].lower(),
             )
         ).first()
         if existing is None:
@@ -104,7 +105,9 @@ def seed_taxonomy(session: Session) -> None:
                 ", ".join(filled),
             )
         else:
-            logger.info("Taxonomy %s already exists (id=%s), skipping", name, existing.id)
+            logger.info(
+                "Taxonomy %s already exists (id=%s), skipping", name, existing.id
+            )
 
 
 def seed() -> None:
