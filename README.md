@@ -254,13 +254,23 @@ Refer to the repository of each component for development instructions.
 
 ### Smoke test
 
-`smoke_test.sh` tests the whole stack end to end. It starts a separate test stack (Compose project `sentinel-rat-test`, image tag `test`, its own ports, database and watch folder, so a running stack on the same machine is not touched), puts one image into the watch folder, and checks that it is analyzed, stored, aggregated by the daily analysis, and that the dashboard responds. The test stack is removed afterwards.
+`smoke_test.sh` tests the whole stack end to end.
+
+* It starts a separate test stack (Compose project `sentinel-rat-test`, image tag `test`, its own ports, database and watch folder, so a running stack on the same machine is not touched),
+* loads the real default models of the ML pipeline, 
+* puts one photo of a mouse into the watch folder, 
+* and checks that it is analyzed, stored, aggregated by the daily analysis, and that the dashboard responds. 
+* The test stack is removed afterwards.
 
 ```bash
 ./smoke_test.sh                                       # build, test, clean up
 ./smoke_test.sh --keep                                # keep the test stack for debugging
 ./smoke_test.sh --editable ../sentinel-rat-dashboard  # use the current dashboard code in the pipeline image
 ```
+
+The first run downloads the models (about 1 GB) and keeps them for the next runs, in `../sentinel-rat-models` if it exists, else in `.smoke_test_models`; set `SMOKE_MODELS_FOLDER` for another folder. 
+
+The test doesn't expect a certain species or confidence, since they depend on the model version: it checks that an animal is detected and classified, and that the daily results match the stored species.
 
 `--editable` is needed while the pipeline needs dashboard changes that are not in the dashboard version locked in the pipeline's `uv.lock` yet.
 

@@ -34,7 +34,6 @@ on:
       - seed_db.py
       - sample_data.py
       - smoke_test.sh
-      - tests/**
       - .github/workflows/smoke-test.yml
 
 concurrency:
@@ -47,7 +46,8 @@ permissions:
 jobs:
   smoke-test:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # includes the download of the models of the ML pipeline (about 1 GB)
+    timeout-minutes: 60
     steps:
       # side by side, like the build contexts in docker-compose.yml expect
       # (../sentinel-rat-pipeline, ...); in a pull request or a scheduled run, the

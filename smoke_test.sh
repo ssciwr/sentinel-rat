@@ -16,6 +16,10 @@
 #       # checkout (its current working tree) instead of the one installed in the
 #       # pipeline image from GitHub, e.g. to test with unmerged dashboard changes
 #
+# The ML pipeline runs its real default models. They are downloaded on the first run
+# (about 1 GB) and kept for the next ones, in ../sentinel-rat-models if it exists, else
+# in .smoke_test_models; set SMOKE_MODELS_FOLDER for another folder (absolute path).
+#
 # Host ports can be changed with SMOKE_POSTGRES_PORT, SMOKE_ML_PIPELINE_PORT,
 # SMOKE_PIPELINE_PORT and SMOKE_DASHBOARD_PORT, if the defaults are taken.
 
@@ -56,10 +60,27 @@ fi
 # --- prepare the test stack ---
 PROJECT=sentinel-rat-test
 TIMEOUT=120 # seconds to wait for each result
+MODELS_TIMEOUT=1800 # seconds to wait until the models are downloaded and loaded
+# a photo of a mouse; not copied into this repo, as the ML repo is needed anyway
+TEST_IMAGE=../sentinel-rat-ml-pipeline/tests/data/rodent.jpg
 # capture time of the test image, in the file name; it must be a past day, since
 # the daily analysis only aggregates days before today
 IMAGE_NAME=image_20250601T120000Z.jpg
 CAMERA=hd-zoo-01 # seeded by db-init
+
+if [ ! -f "$TEST_IMAGE" ]; then
+  echo "Test image $TEST_IMAGE not found, is sentinel-rat-ml-pipeline up to date?" >&2
+  exit 2
+fi
+
+# keep the downloaded models between runs. ../sentinel-rat-models is not created here,
+# since setup.sh links it to another folder only if it is missing or empty
+MODELS_DIR=${SMOKE_MODELS_FOLDER:-}
+if [ -z "$MODELS_DIR" ]; then
+  MODELS_DIR="$PWD/.smoke_test_models"
+  if [ -d ../sentinel-rat-models ]; then MODELS_DIR=$(cd ../sentinel-rat-models && pwd -P); fi
+fi
+mkdir -p "$MODELS_DIR"
 
 # inside the repo, not /tmp: Docker Desktop only mounts folders shared with it,
 # such as the home directory
@@ -82,10 +103,12 @@ ML_PIPELINE_PORT=${SMOKE_ML_PIPELINE_PORT:-18000}
 PIPELINE_PORT=${SMOKE_PIPELINE_PORT:-18001}
 DASHBOARD_PORT=${SMOKE_DASHBOARD_PORT:-18501}
 WATCH_FOLDER_HOST=$WATCH_DIR
+MODELS_FOLDER_HOST=$MODELS_DIR
 BATCH_WINDOW_SECONDS=2
 EOF
 
 # --- extract values from the environment file ---
+ML_PIPELINE_PORT=$(grep '^ML_PIPELINE_PORT=' "$ENV_FILE" | tail -1 | cut -d= -f2)
 DASHBOARD_PORT=$(grep '^DASHBOARD_PORT=' "$ENV_FILE" | tail -1 | cut -d= -f2)
 POSTGRES_USER=$(grep '^POSTGRES_USER=' "$ENV_FILE" | tail -1 | cut -d= -f2)
 POSTGRES_DB=$(grep '^POSTGRES_DB=' "$ENV_FILE" | tail -1 | cut -d= -f2)
@@ -196,8 +219,16 @@ compose up --build --wait --wait-timeout 300 ||
   fail "a service did not start or is unhealthy, see the logs below"
 pass "all services started"
 
+# the service is healthy before it has models: load them now, since the download can
+# take longer than the pipeline waits for the results of an image
+step "Loading the models of the ML pipeline (the first run downloads them to $MODELS_DIR)"
+SESSION=$(curl -sS --fail-with-body --max-time "$MODELS_TIMEOUT" \
+  "http://localhost:$ML_PIPELINE_PORT/api/v1/session") ||
+  fail "the ML pipeline could not load its models: $SESSION"
+pass "models loaded"
+
 step "Adding a test image to the watch folder"
-cp tests/smoke_image.jpg "$WATCH_DIR/$CAMERA/$IMAGE_NAME"
+cp "$TEST_IMAGE" "$WATCH_DIR/$CAMERA/$IMAGE_NAME"
 chmod 644 "$WATCH_DIR/$CAMERA/$IMAGE_NAME"
 pass "$CAMERA/$IMAGE_NAME"
 
@@ -205,29 +236,47 @@ step "Checking that the pipeline stored the image and the ML pipeline's results"
 wait_for_sql "image stored for camera $CAMERA" \
   "SELECT count(*) FROM image_capture i JOIN camera c ON c.id = i.camera_id
    WHERE i.image_path = '$CAMERA/$IMAGE_NAME' AND c.name = '$CAMERA'" "1"
-# the mock ML pipeline detects an animal and a person, and classifies the animal
-wait_for_sql "2 detections (animal, person)" \
-  "SELECT string_agg(detected_class, ',' ORDER BY detected_class) FROM object_detection" \
-  "animal,person"
-wait_for_sql "2 species candidates of the animal" \
-  "SELECT count(*) FROM species_classification" "2"
+# only checks that hold for any model: which species and confidences the models return
+# for the photo may change with their version
+wait_for_sql "at least one animal detected" \
+  "SELECT count(*) > 0 FROM object_detection WHERE detected_class = 'animal'" "t"
+wait_for_sql "at least one species candidate, only for animals" \
+  "SELECT count(*) > 0 AND bool_and(d.detected_class = 'animal')
+   FROM species_classification s JOIN object_detection d ON d.id = s.object_detection_id" "t"
+echo "    stored results (detection, confidence, species candidate, confidence):"
+sql "SELECT d.detected_class, round(d.confidence::numeric, 2),
+       coalesce(t.common_name, concat_ws(' ', t.genus, t.species)), round(s.confidence::numeric, 2)
+     FROM object_detection d
+     LEFT JOIN species_classification s ON s.object_detection_id = d.id
+     LEFT JOIN taxonomy t ON t.id = s.taxonomy_id
+     ORDER BY d.confidence DESC, d.id, s.confidence DESC" | sed 's/^/      /'
 
 step "Running the daily analysis"
 compose run --rm daily-analysis --once || fail "daily analysis exited with an error"
 pass "daily analysis exited with 0"
-# the scheduler of the stack may have aggregated the image first; either way,
-# there must be one result row with one event: one black rat with the confidence of
-# the mock, in a day with 1 analyzed image
-wait_for_sql "daily result: 1 event of 1 black rat, avg confidence 0.87, 1 image" \
-  "SELECT string_agg(t.genus || ' ' || t.species || '|' || r.event_count || '|'
-          || e.max_n || '|' || round(e.avg_confidence::numeric, 2) || '|'
-          || d.image_count, ';')
+# the scheduler of the stack may have aggregated the image first; either way, each
+# species that is the most confident candidate of a detection must have one event in a
+# day with 1 analyzed image, with the number and average confidence of its detections
+EXPECTED_EVENTS=$(sql "
+  SELECT string_agg(taxonomy_id || '|1|' || n || '|' || confidence || '|1', ';' ORDER BY taxonomy_id)
+  FROM (
+    SELECT taxonomy_id, count(*) AS n, round(avg(confidence)::numeric, 4) AS confidence
+    FROM (
+      SELECT DISTINCT ON (object_detection_id) taxonomy_id, confidence
+      FROM species_classification ORDER BY object_detection_id, confidence DESC
+    ) AS top_candidate
+    GROUP BY taxonomy_id
+  ) AS species")
+[ -n "$EXPECTED_EVENTS" ] || fail "no species candidates to compare the daily results with"
+wait_for_sql "daily results match the stored species (taxonomy id|events|max_n|confidence|images)" \
+  "SELECT string_agg(r.taxonomy_id || '|' || r.event_count || '|' || e.max_n || '|'
+          || round(e.avg_confidence::numeric, 4) || '|' || d.image_count, ';'
+          ORDER BY r.taxonomy_id)
    FROM daily_analysis_result r
    JOIN analysis_day d ON d.id = r.analysis_day_id
    JOIN event e ON e.analysis_day_id = r.analysis_day_id
-     AND e.det_model_id = r.det_model_id AND e.taxonomy_id = r.taxonomy_id
-   JOIN taxonomy t ON t.id = r.taxonomy_id" \
-  "Rattus rattus|1|1|0.87|1"
+     AND e.det_model_id = r.det_model_id AND e.taxonomy_id = r.taxonomy_id" \
+  "$EXPECTED_EVENTS"
 wait_for_sql "image marked as analyzed" \
   "SELECT count(*) FROM image_capture WHERE analyzed_at IS NOT NULL" "1"
 
