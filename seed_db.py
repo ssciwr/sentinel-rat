@@ -96,6 +96,17 @@ TAXONOMY: list[dict] = [
         "common_name": "Eastern barn owl",
         "is_predator": True,
     },
+    {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class_name": "Aves",
+        "order": "Galliformes",
+        "family": "Phasianidae",
+        "genus": "Pavo",
+        "species": "cristatus",
+        "common_name": "Indian peafowl (peacock)",
+        "is_predator": True,
+    },
 ]
 
 
