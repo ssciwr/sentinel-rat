@@ -189,8 +189,13 @@ services:
     image: sentinel-rat-dashboard:${IMAGE_TAG:-local}
     ports:
       - "${DASHBOARD_PORT:-8501}:3838"
+    # the same watch folder as sentinel-rat-pipeline, read-only: the dashboard only
+    # shows the images, whose paths in the database are relative to this folder
+    volumes:
+      - ${WATCH_FOLDER_HOST:-../watched-images}:${WATCH_FOLDER_DOCKER:-/data/images}:ro
     environment:
       DATABASE_URL: ${DATABASE_URL}
+      WATCH_FOLDER_DOCKER: ${WATCH_FOLDER_DOCKER:-/data/images}
       # corrections rebuild the daily analysis of their day, in the same timezone
       ANALYSIS_TZ: ${ANALYSIS_TZ:-Europe/Berlin}
       # the boundary of an analysis day
