@@ -175,7 +175,7 @@ The database is PostgreSQL with PostGIS enabled. Its schema is defined in `src/d
 | `camera` | Cameras, with their current location and status | `db-init` (seed data in `seed_db.py`) |
 | `camera_location_history` | Previous locations of a camera | `sentinel-rat-dashboard` |
 | `ml_model` | Detection and classification models | `sentinel-rat-pipeline` |
-| `taxonomy` | Species, with `is_predator` | `sentinel-rat-pipeline` |
+| `taxonomy` | Species, with `is_predator` (`false` for rodents, `true` for snakes, owls, peafowl and cats, empty for others) | `db-init` (seed data in `seed_db.py`); `sentinel-rat-pipeline` |
 | `image_capture` | One row per image: camera, capture time, `analyzed_at` and `file_status` | `sentinel-rat-pipeline`; `daily-analysis` sets `analyzed_at` |
 | `object_detection` | Detections of an image: bounding box, class and confidence | `sentinel-rat-pipeline` |
 | `species_classification` | Species of a detection, with confidence | `sentinel-rat-pipeline` |
