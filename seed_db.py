@@ -12,11 +12,15 @@ This script is executed by the ``db-init`` service, which runs the
 from __future__ import annotations
 
 import logging
+import os
+import subprocess
+from pathlib import Path
 
-from dashboard.db import camera_crud, taxonomy_crud
+import dashboard.db
+from dashboard.db import app_user_crud, camera_crud, taxonomy_crud
 from dashboard.db.data_model import Camera, Taxonomy
 from dashboard.db.database import SessionLocal
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 logging.basicConfig(level=logging.INFO)
@@ -55,8 +59,9 @@ def seed_cameras(session: Session) -> None:
         logger.info("Seeded camera %s (id=%s)", created.name, created.id)
 
 
-# Species to ensure exist. A species is identified by genus and species, like the
-# pipeline does when it stores a classification, so the pipeline reuses these rows.
+# Species to ensure exist. A species is identified by genus and species, ignoring
+# upper and lower case, like the pipeline does when it stores a classification, so
+# the pipeline reuses these rows.
 TAXONOMY: list[dict] = [
     {
         "kingdom": "Animalia",
@@ -69,6 +74,28 @@ TAXONOMY: list[dict] = [
         "common_name": "Black rat (also roof rat / house rat)",
         "is_predator": False,
     },
+    {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class_name": "Reptilia",
+        "order": "Squamata",
+        "family": "Colubridae",
+        "genus": "Ptyas",
+        "species": "mucosa",
+        "common_name": "Indian rat snake",
+        "is_predator": True,
+    },
+    {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class_name": "Aves",
+        "order": "Strigiformes",
+        "family": "Tytonidae",
+        "genus": "Tyto",
+        "species": "javanica",
+        "common_name": "Eastern barn owl",
+        "is_predator": True,
+    },
 ]
 
 
@@ -77,8 +104,8 @@ def seed_taxonomy(session: Session) -> None:
         name = f"{taxon['genus']} {taxon['species']}"
         existing = session.scalars(
             select(Taxonomy).where(
-                Taxonomy.genus == taxon["genus"],
-                Taxonomy.species == taxon["species"],
+                func.lower(Taxonomy.genus) == taxon["genus"].lower(),
+                func.lower(Taxonomy.species) == taxon["species"].lower(),
             )
         ).first()
         if existing is None:
@@ -104,7 +131,43 @@ def seed_taxonomy(session: Session) -> None:
                 ", ".join(filled),
             )
         else:
-            logger.info("Taxonomy %s already exists (id=%s), skipping", name, existing.id)
+            logger.info(
+                "Taxonomy %s already exists (id=%s), skipping", name, existing.id
+            )
+
+
+# create_auth_user of the dashboard checks the username and password and hashes the
+# password the way its login expects; the credentials come from the environment, so
+# they don't show up in the process list
+CREATE_USER_R = """
+source("R/db.R")
+source("R/auth.R")
+create_auth_user(Sys.getenv("DASHBOARD_USER"), Sys.getenv("DASHBOARD_PASSWORD"))
+"""
+
+
+def seed_user(session: Session) -> None:
+    """Create the dashboard user DASHBOARD_USER with DASHBOARD_PASSWORD. An existing
+    user keeps their password."""
+    username = os.getenv("DASHBOARD_USER", "")
+    password = os.getenv("DASHBOARD_PASSWORD", "")
+    if not username or not password:
+        logger.warning(
+            "DASHBOARD_USER or DASHBOARD_PASSWORD is not set, no dashboard user seeded"
+        )
+        return
+    if app_user_crud.get_login(session, username) is not None:
+        logger.info("Dashboard user %s already exists, skipping", username)
+        return
+    # the rules of create_auth_user, checked here for a clear message
+    if not (username.isascii() and username.isalnum() and len(username) <= 50):
+        raise ValueError("DASHBOARD_USER must be 1 to 50 letters or numbers")
+    if len(password) < 12:
+        raise ValueError("DASHBOARD_PASSWORD must have at least 12 characters")
+
+    dashboard_dir = Path(dashboard.db.__file__).parents[1]
+    subprocess.run(["Rscript", "-e", CREATE_USER_R], cwd=dashboard_dir, check=True)
+    logger.info("Seeded dashboard user %s", username)
 
 
 def seed() -> None:
@@ -112,6 +175,7 @@ def seed() -> None:
     try:
         seed_cameras(session)
         seed_taxonomy(session)
+        seed_user(session)
     finally:
         session.close()
     logger.info("Seeding complete")

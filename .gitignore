@@ -36,5 +36,6 @@ htmlcov/
 # Runtime data
 watched-images/
 
-# temporary folders of smoke_test.sh
+# temporary folders and downloaded models of smoke_test.sh
 .smoke_test.*/
+.smoke_test_models/
