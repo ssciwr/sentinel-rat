@@ -294,6 +294,6 @@ The sentinel-rat-pipeline service runs continuously, with every image getting it
 
 ![From image to db](docs/figures/sentinel-rat-stage2-image-flow.png)
 
-An image is counted in the daily results only after the day it was captured on has ended in `ANALYSIS_TZ`.
+An image is counted in the daily results only after the day it was captured on has ended at `ANALYSIS_TIME` in `ANALYSIS_TZ`.
 
-![Nightly aggregation](docs/figures/sentinel-rat-stage3-nightly-dashboard.png)
+![Nightly aggregation](docs/figures/sentinel-rat-stage3-daily-dashboard.png)
