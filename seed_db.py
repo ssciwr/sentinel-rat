@@ -36,6 +36,12 @@ CAMERAS: list[dict] = [
         "location": (8.6608, 49.4153),
         "description": "first camera in HD Zoo",
     },
+    {
+        "name": "for-testing",
+        # Heidelberg Zoo: 49.4153 N, 8.6608 E
+        "location": (8.6608, 49.4153),
+        "description": "images from iRodent, file renamed for Dec 14 and Dec 15",
+    },
 ]
 
 

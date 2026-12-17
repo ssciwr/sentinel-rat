@@ -116,7 +116,8 @@ docker run --rm --network sentinel-rat_sentinel-rat-net \
 ### Step 3: View results
 
 > [!NOTE]
-> One might need to run `docker compose run --rm daily-analysis --once` after all the services are available to get the daily analysis results. The daily analysis service does run once at the start up but if images are processing by ML pipeline at the moment, there might be no detection or classification results to aggregate, hence emtpy daily analysis.
+> * One might need to run `docker compose run --rm daily-analysis --once` after all the services are available to get the daily analysis results. 
+> * The daily analysis service does run once at the start up but if images are processing by ML pipeline at the moment, there might be no detection or classification results to aggregate, hence emtpy daily analysis.
 
 - **Dashboard**: open `http://localhost:8501` (or the port set in `.env`)
 - **ML pipeline**: open `http://localhost:8000/docs` (or the port set in `.env`) to see the FastAPI Swagger UI
