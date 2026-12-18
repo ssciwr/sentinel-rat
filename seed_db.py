@@ -38,8 +38,8 @@ CAMERAS: list[dict] = [
     },
     {
         "name": "for-testing-rodent",
-        # Heidelberg Zoo: 49.4153 N, 8.6608 E
-        "location": (8.6608, 49.4153),
+        # Somewhere near Heidelberg Zoo: 49.413890, 8.662190
+        "location": (8.662190, 49.413890),
         "description": "images from iRodent, file renamed for Dec 14 and Dec 15",
     },
     {

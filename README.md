@@ -115,9 +115,12 @@ docker run --rm --network sentinel-rat_sentinel-rat-net \
 
 ### Step 3: View results
 
-> [!NOTE]
-> * One might need to run `docker compose run --rm daily-analysis --once` after all the services are available to get the daily analysis results. 
-> * The daily analysis service does run once at the start up but if images are processing by ML pipeline at the moment, there might be no detection or classification results to aggregate, hence emtpy daily analysis.
+> [!IMPORTANT]
+> * One might need to run the one-time daily analysis service after all the services are available to fill the daily analysis results in the database. 
+>    * The daily analysis service does run once at the start up but if images are processing by ML pipeline at the moment, there might be no detection or classification results to aggregate, hence emtpy daily analysis.
+>    * `docker compose run --rm daily-analysis --once`
+> * Until the [dashboard#34](https://github.com/ssciwr/sentinel-rat-dashboard/issues/34) issue is resolved, one need to restart the dashboard manually after running the one-time daily analysis service
+>     * `docker compose restart sentinel-rat-dashboard`
 
 - **Dashboard**: open `http://localhost:8501` (or the port set in `.env`).
     - If the docker is running on a server, then run `ssh -L 8501:localhost:8501 <user>@<server>` on local PC to create an ssh tunnel first 
