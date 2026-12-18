@@ -68,6 +68,7 @@ services:
     build:
       context: ../sentinel-rat-ml-pipeline
       dockerfile: Dockerfile
+    image: sentinel-rat-ml-pipeline:${IMAGE_TAG:-local}
     ports:
       - "${ML_PIPELINE_PORT:-8000}:8000"
     # the same watch folder as sentinel-rat-pipeline, read-only: the pipeline sends

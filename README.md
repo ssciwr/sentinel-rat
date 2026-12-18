@@ -151,7 +151,7 @@ docker compose down
 
 See `.env.example`. Key variables:
 
-- `IMAGE_TAG` (tag of the images built from `sentinel-rat-pipeline` and `sentinel-rat-dashboard`, default `local`; set another tag for a second stack on the same machine, e.g. a test stack, so that its builds don't replace the images of this one)
+- `IMAGE_TAG` (tag of the images built from `sentinel-rat-ml-pipeline`, `sentinel-rat-pipeline` and `sentinel-rat-dashboard`, default `local`; set another tag for a second stack on the same machine, e.g. a test stack, so that its builds don't replace the images of this one)
 - `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `POSTGRES_HOST`, `POSTGRES_PORT`
 - `ML_PIPELINE_PORT`
 - `PIPELINE_PORT`
