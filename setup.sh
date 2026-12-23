@@ -144,6 +144,17 @@ if [ -n "$DASHBOARD_PASSWORD" ]; then
   set_env DASHBOARD_PASSWORD "'$DASHBOARD_PASSWORD'"
 fi
 
+# create the folder for the images moved out of the watch folder, otherwise Docker creates
+# it as root. An .env of an older version may not have it: then use the default of
+# docker-compose.yml
+PROCESSED_FOLDER=$(sed -n 's/^PROCESSED_FOLDER_HOST=//p' "$ENV_FILE" | tail -n 1)
+# without quotes around the path
+PROCESSED_FOLDER=${PROCESSED_FOLDER#[\"\']}
+PROCESSED_FOLDER=${PROCESSED_FOLDER%[\"\']}
+PROCESSED_FOLDER=${PROCESSED_FOLDER:-../processed-images}
+mkdir -p "$PROCESSED_FOLDER"
+echo "Processed folder: $(cd "$PROCESSED_FOLDER" && pwd -P) (change it with PROCESSED_FOLDER_HOST in .env)"
+
 echo "-------"
 echo "Setup complete. You can now run 'docker compose up --build' to start the SENTINEL-RAT application."
 echo "-------"
