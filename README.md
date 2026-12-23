@@ -331,3 +331,7 @@ The sentinel-rat-pipeline service runs continuously, with every image getting it
 An image is counted in the daily results only after the day it was captured on has ended at `ANALYSIS_TIME` in `ANALYSIS_TZ`.
 
 ![Nightly aggregation](docs/figures/sentinel-rat-stage3-daily-dashboard.png)
+
+Once a month, analyzed images are moved from the watch folder to the processed folder, from where the dashboard still displays them (see [Moving analyzed images](#moving-analyzed-images)).
+
+![Moving analyzed images](docs/figures/sentinel-rat-stage4-move-images.png)

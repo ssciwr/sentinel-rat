@@ -1,4 +1,4 @@
-<mxfile host="app.diagrams.net" pages="3">
+<mxfile host="app.diagrams.net" pages="4">
   <diagram name="Stage 1" id="Stage-1">
     <mxGraphModel dx="1414" dy="751" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="900" background="#ffffff" math="0" shadow="0">
       <root>
@@ -35,10 +35,10 @@
           <mxGeometry height="26" width="470" x="710" y="274" as="geometry" />
         </mxCell>
         <mxCell id="c12" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=light-dark(#808080,#4D4D4D);strokeColor=none;dashed=1;dashPattern=3 3;align=left;verticalAlign=middle;spacingLeft=4;fillStyle=hatch;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11px&quot; color=&quot;#1d2420&quot;&gt;&lt;b&gt;init_db again, start R&lt;/b&gt;&lt;/font&gt;" vertex="1">
-          <mxGeometry height="26" width="150" x="600" y="316" as="geometry" />
+          <mxGeometry height="26" width="150" x="600" y="358" as="geometry" />
         </mxCell>
         <mxCell id="c13" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#7a4fb3;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=10;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11px&quot; color=&quot;#ffffff&quot;&gt;&lt;b&gt;healthy · Shiny :3838 → host :8501&lt;/b&gt;&lt;/font&gt;" vertex="1">
-          <mxGeometry height="26" width="430" x="750" y="316" as="geometry" />
+          <mxGeometry height="26" width="430" x="750" y="358" as="geometry" />
         </mxCell>
         <mxCell id="c14" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10px&quot; color=&quot;#5d6862&quot;&gt;db healthy&lt;/font&gt;" vertex="1">
           <mxGeometry height="15" width="68" x="296" y="61.5" as="geometry" />
@@ -89,76 +89,88 @@
           <mxGeometry height="15.75" width="220.83" x="20" y="289.975" as="geometry" />
         </mxCell>
         <mxCell id="c30" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:13px&quot; color=&quot;#1d2420&quot;&gt;&lt;b&gt;sentinel-rat-dashboard&lt;/b&gt;&lt;/font&gt;" vertex="1">
-          <mxGeometry height="19.5" width="177.6" x="20" y="314.35" as="geometry" />
+          <mxGeometry height="19.5" width="177.6" x="20" y="356.35" as="geometry" />
         </mxCell>
         <mxCell id="c31" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10.5px&quot; color=&quot;#5d6862&quot;&gt;needs db, db-init&lt;/font&gt;" vertex="1">
-          <mxGeometry height="15.75" width="116.67" x="20" y="331.975" as="geometry" />
+          <mxGeometry height="15.75" width="116.67" x="20" y="373.975" as="geometry" />
         </mxCell>
         <mxCell id="c32" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11px&quot; color=&quot;#1d2420&quot;&gt;&lt;b&gt;exits · seeds camera &lt;font face=&quot;Courier New&quot; style=&quot;font-size:11px&quot; color=&quot;#1d2420&quot;&gt;hd-zoo-01&lt;/font&gt;, 4 species (rat, snake, owl, peacock) and user &lt;font face=&quot;Courier New&quot; style=&quot;font-size:11px&quot; color=&quot;#1d2420&quot;&gt;DASHBOARD_USER&lt;/font&gt;&lt;/b&gt;&lt;/font&gt;" vertex="1">
           <mxGeometry height="16.5" width="560" x="612" y="195.45" as="geometry" />
         </mxCell>
         <mxCell id="c33" parent="1" style="text;html=1;align=right;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10px&quot; color=&quot;#5d6862&quot;&gt;time →&lt;/font&gt;" vertex="1">
-          <mxGeometry height="15" width="43.2" x="1134.8" y="357.5" as="geometry" />
+          <mxGeometry height="15" width="43.2" x="1134.8" y="399.5" as="geometry" />
         </mxCell>
         <mxCell id="c34" edge="1" parent="1" style="endArrow=none;endFill=1;endSize=5;html=1;rounded=0;strokeColor=#5d6862;strokeWidth=1;dashed=1;dashPattern=4 3;" value="">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="330" y="90" as="sourcePoint" />
-            <mxPoint x="330" y="350" as="targetPoint" />
+            <mxPoint x="330" y="392" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="c35" edge="1" parent="1" style="endArrow=none;endFill=1;endSize=5;html=1;rounded=0;strokeColor=#5d6862;strokeWidth=1;dashed=1;dashPattern=4 3;" value="">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="410" y="90" as="sourcePoint" />
-            <mxPoint x="410" y="350" as="targetPoint" />
+            <mxPoint x="410" y="392" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="c36" edge="1" parent="1" style="endArrow=none;endFill=1;endSize=5;html=1;rounded=0;strokeColor=#5d6862;strokeWidth=1;dashed=1;dashPattern=4 3;" value="">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="600" y="90" as="sourcePoint" />
-            <mxPoint x="600" y="350" as="targetPoint" />
+            <mxPoint x="600" y="392" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="c37" edge="1" parent="1" style="endArrow=none;endFill=1;endSize=5;html=1;rounded=0;strokeColor=#c9d0cb;strokeWidth=1;" value="">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="250" y="94" as="sourcePoint" />
-            <mxPoint x="250" y="350" as="targetPoint" />
+            <mxPoint x="250" y="392" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="c38" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#2f6fb0;strokeColor=none;" value="" vertex="1">
-          <mxGeometry height="14" width="14" y="402" as="geometry" />
+          <mxGeometry height="14" width="14" y="444" as="geometry" />
         </mxCell>
         <mxCell id="c39" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:12px&quot; color=&quot;#5d6862&quot;&gt;db&lt;/font&gt;" vertex="1">
-          <mxGeometry height="18" width="23.2" x="20" y="400" as="geometry" />
+          <mxGeometry height="18" width="23.2" x="20" y="442" as="geometry" />
         </mxCell>
         <mxCell id="c40" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#6b7280;strokeColor=none;" value="" vertex="1">
-          <mxGeometry height="14" width="14" x="59.2" y="402" as="geometry" />
+          <mxGeometry height="14" width="14" x="59.2" y="444" as="geometry" />
         </mxCell>
         <mxCell id="c41" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:12px&quot; color=&quot;#5d6862&quot;&gt;db-init&lt;/font&gt;" vertex="1">
-          <mxGeometry height="18" width="56.2" x="79.2" y="400" as="geometry" />
+          <mxGeometry height="18" width="56.2" x="79.2" y="442" as="geometry" />
         </mxCell>
         <mxCell id="c42" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#b4720f;strokeColor=none;" value="" vertex="1">
-          <mxGeometry height="14" width="14" x="135.20000000000002" y="402" as="geometry" />
+          <mxGeometry height="14" width="14" x="135.20000000000002" y="444" as="geometry" />
         </mxCell>
         <mxCell id="c43" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:12px&quot; color=&quot;#5d6862&quot;&gt;sentinel-rat-ml-pipeline&lt;/font&gt;" vertex="1">
-          <mxGeometry height="18" width="168.4" x="155.20000000000002" y="400" as="geometry" />
+          <mxGeometry height="18" width="168.4" x="155.20000000000002" y="442" as="geometry" />
         </mxCell>
         <mxCell id="c44" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#1f8a74;strokeColor=none;" value="" vertex="1">
-          <mxGeometry height="14" width="14" x="300" y="402" as="geometry" />
+          <mxGeometry height="14" width="14" x="300" y="444" as="geometry" />
         </mxCell>
-        <mxCell id="c45" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:12px&quot; color=&quot;#5d6862&quot;&gt;sentinel-rat-pipeline / daily-analysis&lt;/font&gt;" vertex="1">
-          <mxGeometry height="18" width="210" x="320" y="400" as="geometry" />
+        <mxCell id="c45" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:12px&quot; color=&quot;#5d6862&quot;&gt;sentinel-rat-pipeline / daily-analysis / move-images&lt;/font&gt;" vertex="1">
+          <mxGeometry height="18" width="295" x="320" y="442" as="geometry" />
         </mxCell>
         <mxCell id="c46" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#7a4fb3;strokeColor=none;" value="" vertex="1">
-          <mxGeometry height="14" width="14" x="534.8000000000001" y="402" as="geometry" />
+          <mxGeometry height="14" width="14" x="619.8" y="444" as="geometry" />
         </mxCell>
         <mxCell id="c47" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:12px&quot; color=&quot;#5d6862&quot;&gt;sentinel-rat-dashboard&lt;/font&gt;" vertex="1">
-          <mxGeometry height="18" width="155.2" x="554.8000000000001" y="400" as="geometry" />
+          <mxGeometry height="18" width="155.2" x="639.8" y="442" as="geometry" />
         </mxCell>
         <mxCell id="c48" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#808080;strokeColor=none;dashed=1;dashPattern=3 3;fillStyle=hatch;" value="" vertex="1">
-          <mxGeometry height="14" width="14" x="710" y="402" as="geometry" />
+          <mxGeometry height="14" width="14" x="795" y="444" as="geometry" />
         </mxCell>
         <mxCell id="c49" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:12px&quot; color=&quot;#5d6862&quot;&gt;started, not yet healthy&lt;/font&gt;" vertex="1">
-          <mxGeometry height="18" width="168.4" x="730" y="400" as="geometry" />
+          <mxGeometry height="18" width="168.4" x="815" y="442" as="geometry" />
+        </mxCell>
+        <mxCell id="mv_wait" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=light-dark(#808080,#4D4D4D);strokeColor=none;dashed=1;dashPattern=3 3;align=left;verticalAlign=middle;spacingLeft=4;fillStyle=hatch;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11px&quot; color=&quot;#1d2420&quot;&gt;&lt;b&gt;check folders&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="26" width="90" x="600" y="316" as="geometry" />
+        </mxCell>
+        <mxCell id="mv_run" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#1f8a74;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=10;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11px&quot; color=&quot;#ffffff&quot;&gt;&lt;b&gt;healthy until a run fails · sleeps until MOVE_IMAGES_DAY, nothing is moved at startup&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="26" width="490" x="690" y="316" as="geometry" />
+        </mxCell>
+        <mxCell id="mv_name" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:13px&quot; color=&quot;#1d2420&quot;&gt;&lt;b&gt;move-images&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="19.5" width="90" x="20" y="314.35" as="geometry" />
+        </mxCell>
+        <mxCell id="mv_sub" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10.5px&quot; color=&quot;#5d6862&quot;&gt;pipeline image, needs db, db-init&lt;/font&gt;" vertex="1">
+          <mxGeometry height="15.75" width="220.83" x="20" y="331.975" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
@@ -174,7 +186,7 @@
         <mxCell id="c3" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFEDED;strokeColor=#8A3F3C;strokeWidth=1.3;container=1;collapsible=0;align=left;verticalAlign=top;spacingLeft=14;spacingTop=8;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:14px&quot; color=&quot;#1d2420&quot;&gt;&lt;b&gt;Host machine&lt;/b&gt;&lt;/font&gt;" vertex="1">
           <mxGeometry height="373" width="230" x="16" y="90" as="geometry" />
         </mxCell>
-        <mxCell id="c4" parent="c3" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c9d0cb;align=left;verticalAlign=top;spacingLeft=10;spacingTop=9.5;spacing=0;" value="&lt;font face=&quot;Courier New&quot; style=&quot;font-size: 10.5px;&quot; color=&quot;#1d2420&quot;&gt;WATCH_FOLDER_HOST/&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size: 10.5px;&quot; color=&quot;#1d2420&quot;&gt;└─ hd-zoo-01/&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size: 10.5px;&quot; color=&quot;#1d2420&quot;&gt;image_20260730T115638Z.jpg&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;&lt;br&gt;sub-folder = camera name&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;file name = capture time (UTC)&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;&lt;br&gt;mounted at /data/images in&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;pipeline rw · ml-pipeline ro&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;· dashboard ro&lt;/font&gt;" vertex="1">
+        <mxCell id="c4" parent="c3" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c9d0cb;align=left;verticalAlign=top;spacingLeft=10;spacingTop=9.5;spacing=0;" value="&lt;font face=&quot;Courier New&quot; style=&quot;font-size: 10.5px;&quot; color=&quot;#1d2420&quot;&gt;WATCH_FOLDER_HOST/&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size: 10.5px;&quot; color=&quot;#1d2420&quot;&gt;└─ hd-zoo-01/&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size: 10.5px;&quot; color=&quot;#1d2420&quot;&gt;image_20260730T115638Z.jpg&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;&lt;br&gt;sub-folder = camera name&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;file name = capture time (UTC)&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;&lt;br&gt;mounted at /data/images in&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;pipeline, move-images rw&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;ml-pipeline, dashboard ro&lt;/font&gt;" vertex="1">
           <mxGeometry height="164.55882352941177" width="202" x="14" y="43.88235294117648" as="geometry" />
         </mxCell>
         <mxCell id="models" parent="c3" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c9d0cb;align=left;verticalAlign=top;spacingLeft=10;spacingTop=9.5;spacing=0;" value="&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10.5px&quot; color=&quot;#1d2420&quot;&gt;MODELS_FOLDER_HOST/&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10.5px&quot; color=&quot;#1d2420&quot;&gt;└─ cache/&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;downloaded models, and your own&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;ONNX / YOLO models and configs&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;mounted at /models in ml-pipeline&lt;/font&gt;" vertex="1">
@@ -201,7 +213,7 @@
         <mxCell id="c11" parent="c5" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c9d0cb;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 13px;&quot; color=&quot;#1d2420&quot;&gt;&lt;b&gt;persist_results&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;ul style=&quot;padding-left: 10px;&quot;&gt;&lt;li&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;one transaction per image&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;camera: folder → EXIF device_id &lt;/font&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size: 10.5px;&quot; color=&quot;#5d6862&quot;&gt;→ DEFAULT_CAMERA_NAME&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;captured_at: file name → EXIF → now&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;get-or-create ml_model, taxonomy (by genus + species, ignoring case; &lt;br&gt;without a genus: by all class names)&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;already stored → skip (or restore)&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;" vertex="1">
           <mxGeometry height="180" width="220" x="18" y="468" as="geometry" />
         </mxCell>
-        <mxCell id="c12" parent="c5" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c9d0cb;align=left;verticalAlign=top;spacingLeft=8;spacingTop=7;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 13px;&quot; color=&quot;#1d2420&quot;&gt;&lt;b&gt;File removed&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size: 10.5px;&quot; color=&quot;#5d6862&quot;&gt;delete_result&lt;/font&gt;&lt;br&gt;&lt;ul style=&quot;padding-left: 10px;&quot;&gt;&lt;li&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;analyzed → &#39;moved&#39;&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;not yet → &#39;missing&#39;&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size: 10.5px;&quot; color=&quot;#5d6862&quot;&gt;FORCE_DELETE_IMAGE&lt;br&gt;&lt;/font&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size: 10.5px; color: rgb(93, 104, 98);&quot;&gt;_IN_DB → delete rows&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;" vertex="1">
+        <mxCell id="c12" parent="c5" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c9d0cb;align=left;verticalAlign=top;spacingLeft=8;spacingTop=7;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 13px;&quot; color=&quot;#1d2420&quot;&gt;&lt;b&gt;File removed&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size: 10.5px;&quot; color=&quot;#5d6862&quot;&gt;delete_result&lt;/font&gt;&lt;br&gt;&lt;ul style=&quot;padding-left: 10px;&quot;&gt;&lt;li&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;analyzed → &#39;moved&#39;&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;not yet → &#39;missing&#39;&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;already &#39;moved&#39; → kept&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size: 10.5px;&quot; color=&quot;#5d6862&quot;&gt;FORCE_DELETE_IMAGE&lt;br&gt;&lt;/font&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size: 10.5px; color: rgb(93, 104, 98);&quot;&gt;_IN_DB → delete&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;" vertex="1">
           <mxGeometry height="130" width="142" x="254" y="60" as="geometry" />
         </mxCell>
         <mxCell id="c13" parent="c5" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c9d0cb;align=left;verticalAlign=top;spacingLeft=8;spacingTop=7;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 13px;&quot; color=&quot;#1d2420&quot;&gt;&lt;b&gt;Startup backlog&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;ul style=&quot;padding-left: 10px;&quot;&gt;&lt;li&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size: 10.5px;&quot; color=&quot;#5d6862&quot;&gt;PROCESS_BACKLOG=true&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;scan the folder&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;skip images in DB&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;restore &#39;missing&#39; ones&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;flush at once, no wait&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;" vertex="1">
@@ -292,10 +304,10 @@
           <mxGeometry height="14" width="14" x="187" y="135" as="geometry" />
         </mxCell>
         <mxCell id="c34" parent="c18" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1f8a74;strokeColor=none;fontFamily=Courier New;fontSize=8;fontStyle=1;fontColor=#ffffff;" value="P" vertex="1">
-          <mxGeometry height="14" width="14" x="171" y="169" as="geometry" />
+          <mxGeometry height="14" width="14" x="155" y="169" as="geometry" />
         </mxCell>
         <mxCell id="c35" parent="c18" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1f8a74;strokeColor=#1d2420;fontFamily=Courier New;fontSize=8;fontStyle=1;fontColor=#ffffff;" value="A" vertex="1">
-          <mxGeometry height="14" width="14" x="187" y="169" as="geometry" />
+          <mxGeometry height="14" width="14" x="171" y="169" as="geometry" />
         </mxCell>
         <mxCell id="c36" parent="c18" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1f8a74;strokeColor=none;fontFamily=Courier New;fontSize=8;fontStyle=1;fontColor=#ffffff;" value="P" vertex="1">
           <mxGeometry height="14" width="14" x="187" y="203" as="geometry" />
@@ -337,40 +349,40 @@
           <mxGeometry height="14" width="14" x="16" y="511" as="geometry" />
         </mxCell>
         <mxCell id="c44" parent="c18" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1f8a74;strokeColor=none;fontFamily=Courier New;fontSize=8;fontStyle=1;fontColor=#ffffff;" value="P" vertex="1">
-          <mxGeometry height="14" width="14" x="16" y="531" as="geometry" />
+          <mxGeometry height="14" width="14" x="16" y="528" as="geometry" />
         </mxCell>
         <mxCell id="c45" parent="c18" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1f8a74;strokeColor=#1d2420;fontFamily=Courier New;fontSize=8;fontStyle=1;fontColor=#ffffff;" value="A" vertex="1">
-          <mxGeometry height="14" width="14" x="16" y="551" as="geometry" />
+          <mxGeometry height="14" width="14" x="16" y="545" as="geometry" />
         </mxCell>
         <mxCell id="c46" parent="c18" style="ellipse;whiteSpace=wrap;html=1;fillColor=#7a4fb3;strokeColor=none;fontFamily=Courier New;fontSize=8;fontStyle=1;fontColor=#ffffff;" value="D" vertex="1">
-          <mxGeometry height="14" width="14" x="16" y="571" as="geometry" />
+          <mxGeometry height="14" width="14" x="16" y="579" as="geometry" />
         </mxCell>
         <mxCell id="c50" parent="c18" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;seeded by db-init&lt;/font&gt;" vertex="1">
           <mxGeometry height="17.25" width="113.525" x="37" y="510" as="geometry" />
         </mxCell>
         <mxCell id="c51" parent="c18" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;written by the pipeline&lt;/font&gt;" vertex="1">
-          <mxGeometry height="17.25" width="151.475" x="37" y="530" as="geometry" />
+          <mxGeometry height="17.25" width="151.475" x="37" y="527" as="geometry" />
         </mxCell>
         <mxCell id="c52" parent="c18" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;written by daily-analysis&lt;/font&gt;" vertex="1">
-          <mxGeometry height="17.25" width="164.125" x="37" y="550" as="geometry" />
+          <mxGeometry height="17.25" width="164.125" x="37" y="544" as="geometry" />
         </mxCell>
         <mxCell id="c53" parent="c18" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;written by the dashboard&lt;/font&gt;" vertex="1">
-          <mxGeometry height="17.25" width="157.8" x="37" y="570" as="geometry" />
+          <mxGeometry height="17.25" width="157.8" x="37" y="578" as="geometry" />
         </mxCell>
         <mxCell id="c54" parent="c18" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fontStyle=3;fontColor=#660000;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px; font-weight: normal;&quot; color=&quot;#660000&quot;&gt;Note: D on the 3 daily tables: a saved&lt;/font&gt;" vertex="1">
-          <mxGeometry height="17.25" width="189.425" x="16" y="613" as="geometry" />
+          <mxGeometry height="17.25" width="189.425" x="16" y="617" as="geometry" />
         </mxCell>
         <mxCell id="c55" parent="c18" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fontStyle=2;fontColor=#660000;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#660000&quot;&gt;correction rebuilds that day&lt;/font&gt;" vertex="1">
-          <mxGeometry height="17.25" width="202.075" x="16" y="629" as="geometry" />
+          <mxGeometry height="17.25" width="202.075" x="16" y="633" as="geometry" />
         </mxCell>
         <mxCell id="1_uuPwYwks_1U3h9-qHV-1" parent="c18" style="ellipse;whiteSpace=wrap;html=1;fillColor=#6b7280;strokeColor=none;fontFamily=Courier New;fontSize=8;fontStyle=1;fontColor=#ffffff;" value="S" vertex="1">
           <mxGeometry height="14" width="14" x="171" y="475" as="geometry" />
         </mxCell>
         <mxCell id="1_uuPwYwks_1U3h9-qHV-2" parent="c18" style="ellipse;whiteSpace=wrap;html=1;fillColor=#007FFF;strokeColor=none;fontFamily=Courier New;fontSize=8;fontStyle=1;fontColor=#ffffff;" value="C" vertex="1">
-          <mxGeometry height="14" width="14" x="16" y="591" as="geometry" />
+          <mxGeometry height="14" width="14" x="16" y="596" as="geometry" />
         </mxCell>
         <mxCell id="1_uuPwYwks_1U3h9-qHV-3" parent="c18" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;written by create_user.R (CLI)&lt;/font&gt;" vertex="1">
-          <mxGeometry height="17.25" width="157.8" x="37" y="590" as="geometry" />
+          <mxGeometry height="17.25" width="157.8" x="37" y="595" as="geometry" />
         </mxCell>
         <mxCell id="c47" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10px&quot; color=&quot;#5d6862&quot;&gt;event&lt;/font&gt;" vertex="1">
           <mxGeometry height="15" width="37" x="250" y="161.5" as="geometry" />
@@ -522,6 +534,15 @@
         <mxCell id="c80" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:12px&quot; color=&quot;#5d6862&quot;&gt;sentinel-rat-dashboard&lt;/font&gt;" vertex="1">
           <mxGeometry height="18" width="155.2" x="640" y="780" as="geometry" />
         </mxCell>
+        <mxCell id="mv_cap" parent="c18" style="ellipse;whiteSpace=wrap;html=1;fillColor=#0f5a4b;strokeColor=#1d2420;fontFamily=Courier New;fontSize=8;fontStyle=1;fontColor=#ffffff;" value="M" vertex="1">
+          <mxGeometry height="14" width="14" x="187" y="169" as="geometry" />
+        </mxCell>
+        <mxCell id="mv_b" parent="c18" style="ellipse;whiteSpace=wrap;html=1;fillColor=#0f5a4b;strokeColor=#1d2420;fontFamily=Courier New;fontSize=8;fontStyle=1;fontColor=#ffffff;" value="M" vertex="1">
+          <mxGeometry height="14" width="14" x="16" y="562" as="geometry" />
+        </mxCell>
+        <mxCell id="mv_t" parent="c18" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;written by move-images&lt;/font&gt;" vertex="1">
+          <mxGeometry height="17.25" width="150" x="37" y="561" as="geometry" />
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
@@ -596,7 +617,7 @@
         <mxCell id="c14" parent="c12" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c9d0cb;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:13px&quot; color=&quot;#1d2420&quot;&gt;&lt;b&gt;Map and charts&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;for everyone&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;Camera Rings: map per day,&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;month or year, with filters&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;KPI Console&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;Correlation &amp;amp; Dynamics&lt;/font&gt;" vertex="1">
           <mxGeometry height="118.06363636363638" width="172" x="196" y="65.5909090909091" as="geometry" />
         </mxCell>
-        <mxCell id="inspector" parent="c12" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c9d0cb;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 13px;&quot; color=&quot;#1d2420&quot;&gt;&lt;b&gt;Camera inspector&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;ul style=&quot;padding-left: 10px;&quot;&gt;&lt;li&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;click a camera on the daily map: its images and boxes of&lt;/font&gt;&lt;span style=&quot;color: rgb(93, 104, 98);&quot;&gt;&lt;font style=&quot;font-size: 11.5px;&quot;&gt;&lt;font face=&quot;Helvetica&quot;&gt;&amp;nbsp;&lt;/font&gt;that day, CSV download&lt;/font&gt;&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;images are read from the watch folder (mounted, ro)&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;signed in: add, move or delete a box, change its species&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size: 10.5px;&quot; color=&quot;#5d6862&quot;&gt;save_annotation&lt;/font&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt; → latest correction per box and user&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size: 10.5px;&quot; color=&quot;#5d6862&quot;&gt;commit_with_recompute&lt;/font&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt; → rebuilds the results of&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;that camera and day&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;" vertex="1">
+        <mxCell id="inspector" parent="c12" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c9d0cb;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 13px;&quot; color=&quot;#1d2420&quot;&gt;&lt;b&gt;Camera inspector&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;ul style=&quot;padding-left: 10px;&quot;&gt;&lt;li&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;click a camera on the daily map: its images and boxes of&lt;/font&gt;&lt;span style=&quot;color: rgb(93, 104, 98);&quot;&gt;&lt;font style=&quot;font-size: 11.5px;&quot;&gt;&lt;font face=&quot;Helvetica&quot;&gt;&amp;nbsp;&lt;/font&gt;that day, CSV download&lt;/font&gt;&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;images are read from the watch or processed folder (ro)&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;signed in: add, move or delete a box, change its species&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size: 10.5px;&quot; color=&quot;#5d6862&quot;&gt;save_annotation&lt;/font&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt; → latest correction per box and user&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size: 10.5px;&quot; color=&quot;#5d6862&quot;&gt;commit_with_recompute&lt;/font&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt; → rebuilds the results of&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;that camera and day&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;" vertex="1">
           <mxGeometry height="148.85" width="352" x="16" y="201.15" as="geometry" />
         </mxCell>
         <mxCell id="settings" parent="c12" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c9d0cb;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 13px;&quot; color=&quot;#1d2420&quot;&gt;&lt;b&gt;Settings, for signed-in users&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;ul style=&quot;padding-left: 10px;&quot;&gt;&lt;li&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;login checked against app_user (hashed passwords)&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;no sign-up: accounts come from db-init or create_user.R&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;add or edit a camera: &lt;/font&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size: 10.5px;&quot; color=&quot;#5d6862&quot;&gt;save_coordinates&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 11.5px;&quot; color=&quot;#5d6862&quot;&gt;a new location is added to camera_location_history&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;" vertex="1">
@@ -715,6 +736,150 @@
         </mxCell>
         <mxCell id="h_vqsH-gUzI2JkvREpxJ-6" edge="1" parent="1" source="h_vqsH-gUzI2JkvREpxJ-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.9125;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=block;endFill=1;dashed=1;" target="c6">
           <mxGeometry relative="1" x="0.0074" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Stage 4" id="Stage-4">
+    <mxGraphModel dx="1414" dy="751" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="900" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:18px&quot; color=&quot;#1d2420&quot;&gt;&lt;b&gt;Stage 4 · Moving analyzed images out of the watch folder&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="700" as="geometry" />
+        </mxCell>
+        <mxCell id="host" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFEDED;strokeColor=#8A3F3C;strokeWidth=1.3;container=1;collapsible=0;align=left;verticalAlign=top;spacingLeft=14;spacingTop=8;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:14px&quot; color=&quot;#1d2420&quot;&gt;&lt;b&gt;Host machine&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="430" width="230" x="16" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="watch" parent="host" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c9d0cb;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;spacing=0;" value="&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10.5px&quot; color=&quot;#1d2420&quot;&gt;WATCH_FOLDER_HOST/&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10.5px&quot; color=&quot;#1d2420&quot;&gt;└─ hd-zoo-01/&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10.5px&quot; color=&quot;#1d2420&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;└─ x.jpg&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;images stay here at least&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10.5px&quot; color=&quot;#5d6862&quot;&gt;KEEP_ANALYZED_DAYS=45&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;after they were analyzed,&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;for users to correct results&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;mounted at /data/images&lt;/font&gt;" vertex="1">
+          <mxGeometry height="200" width="202" x="14" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="processed" parent="host" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c9d0cb;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;spacing=0;" value="&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10.5px&quot; color=&quot;#1d2420&quot;&gt;PROCESSED_FOLDER_HOST/&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10.5px&quot; color=&quot;#1d2420&quot;&gt;└─ hd-zoo-01/&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10.5px&quot; color=&quot;#1d2420&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;└─ x.jpg&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;same structure&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;mounted at /data/processed&lt;/font&gt;" vertex="1">
+          <mxGeometry height="150" width="202" x="14" y="262" as="geometry" />
+        </mxCell>
+        <mxCell id="mover" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#e3f3ee;strokeColor=#1f8a74;strokeWidth=1.3;container=1;collapsible=0;align=left;verticalAlign=top;spacingLeft=14;spacingTop=8;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:14px&quot; color=&quot;#1d2420&quot;&gt;&lt;b&gt;move-images&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10.5px&quot; color=&quot;#5d6862&quot;&gt;python -m sentinel_rat_pipeline.move_images&lt;/font&gt;" vertex="1">
+          <mxGeometry height="430" width="430" x="310" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="sched" parent="mover" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c9d0cb;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:13px&quot; color=&quot;#1d2420&quot;&gt;&lt;b&gt;Scheduler&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;every month at&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10.5px&quot; color=&quot;#5d6862&quot;&gt;MOVE_IMAGES_DAY=15&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10.5px&quot; color=&quot;#5d6862&quot;&gt;MOVE_IMAGES_TIME=13:00&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;not at startup&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;failed run: again after 2 weeks&lt;/font&gt;" vertex="1">
+          <mxGeometry height="130" width="189" x="16" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="days" parent="mover" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c9d0cb;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:13px&quot; color=&quot;#1d2420&quot;&gt;&lt;b&gt;days_to_move&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;whole analysis days, noon to&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;noon, per camera&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;only if all images of the day&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;in the watch folder were&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;analyzed long enough ago&lt;/font&gt;" vertex="1">
+          <mxGeometry height="130" width="189" x="225" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="move" parent="mover" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c9d0cb;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:13px&quot; color=&quot;#1d2420&quot;&gt;&lt;b&gt;move_image&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;for each image, in this order:&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;1. copy it to the processed folder&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;2. compare the copy with the original&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;3. set file_status = &#x27;moved&#x27; and stored_path&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;4. remove the original&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;interrupted or failed: the original is kept, the next run&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;finishes the work · a different file is never overwritten&lt;/font&gt;" vertex="1">
+          <mxGeometry height="150" width="398" x="16" y="214" as="geometry" />
+        </mxCell>
+        <mxCell id="man" parent="mover" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;Manual run:&lt;/font&gt;" vertex="1">
+          <mxGeometry height="17.25" width="81.9" x="16" y="376" as="geometry" />
+        </mxCell>
+        <mxCell id="man2" parent="mover" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10.5px&quot; color=&quot;#5d6862&quot;&gt;docker compose run --rm move-images --once&lt;/font&gt;" vertex="1">
+          <mxGeometry height="15.75" width="290" x="16" y="395" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#e6eef7;strokeColor=#2f6fb0;strokeWidth=1.3;container=1;collapsible=0;align=left;verticalAlign=top;spacingLeft=14;spacingTop=8;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:14px&quot; color=&quot;#1d2420&quot;&gt;&lt;b&gt;db&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10.5px&quot; color=&quot;#5d6862&quot;&gt;table image_capture&lt;/font&gt;" vertex="1">
+          <mxGeometry height="430" width="170" x="800" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="an" parent="db" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c9d0cb;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10.5px&quot; color=&quot;#1d2420&quot;&gt;analyzed_at&lt;/font&gt;" vertex="1">
+          <mxGeometry height="28" width="146" x="12" y="111" as="geometry" />
+        </mxCell>
+        <mxCell id="fs" parent="db" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c9d0cb;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10.5px&quot; color=&quot;#1d2420&quot;&gt;file_status&lt;/font&gt;" vertex="1">
+          <mxGeometry height="28" width="146" x="12" y="226" as="geometry" />
+        </mxCell>
+        <mxCell id="sp" parent="db" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c9d0cb;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10.5px&quot; color=&quot;#1d2420&quot;&gt;stored_path&lt;/font&gt;" vertex="1">
+          <mxGeometry height="28" width="146" x="12" y="336" as="geometry" />
+        </mxCell>
+        <mxCell id="pipe" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#e3f3ee;strokeColor=#1f8a74;strokeWidth=1.3;container=1;collapsible=0;align=left;verticalAlign=top;spacingLeft=14;spacingTop=8;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:14px&quot; color=&quot;#1d2420&quot;&gt;&lt;b&gt;sentinel-rat-pipeline&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10.5px&quot; color=&quot;#5d6862&quot;&gt;watcher&lt;/font&gt;" vertex="1">
+          <mxGeometry height="265" width="200" x="1030" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="del" parent="pipe" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c9d0cb;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:13px&quot; color=&quot;#1d2420&quot;&gt;&lt;b&gt;File removed&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10.5px&quot; color=&quot;#5d6862&quot;&gt;delete_result&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;sees each move as a&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;deletion, but the row is&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;already &#x27;moved&#x27;: kept,&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;with its detections and&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;corrections&lt;/font&gt;" vertex="1">
+          <mxGeometry height="190" width="176" x="12" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dash" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#efe8f8;strokeColor=#7a4fb3;strokeWidth=1.3;container=1;collapsible=0;align=left;verticalAlign=top;spacingLeft=14;spacingTop=8;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:14px&quot; color=&quot;#1d2420&quot;&gt;&lt;b&gt;sentinel-rat-dashboard&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="145" width="200" x="1030" y="375" as="geometry" />
+        </mxCell>
+        <mxCell id="insp" parent="dash" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c9d0cb;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:13px&quot; color=&quot;#1d2420&quot;&gt;&lt;b&gt;Camera inspector&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;reads the file at&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;stored_path, so moved&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;images can still be&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:11.5px&quot; color=&quot;#5d6862&quot;&gt;viewed and corrected&lt;/font&gt;" vertex="1">
+          <mxGeometry height="97" width="176" x="12" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="sched" style="endArrow=block;endFill=1;endSize=5;html=1;rounded=0;strokeColor=#3d4842;strokeWidth=1.4;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" target="days" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="days" style="endArrow=block;endFill=1;endSize=5;html=1;rounded=0;strokeColor=#3d4842;strokeWidth=1.4;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.7626;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" target="move" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="move" style="endArrow=block;endFill=1;endSize=5;html=1;rounded=0;strokeColor=#3d4842;strokeWidth=1.4;exitX=0.0000;exitY=0.1333;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0000;entryY=0.9500;entryDx=0;entryDy=0;entryPerimeter=0;" target="watch" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="move" style="endArrow=block;endFill=1;endSize=5;html=1;rounded=0;strokeColor=#3d4842;strokeWidth=1.4;exitX=0.0000;exitY=0.8400;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0000;entryY=0.5200;entryDx=0;entryDy=0;entryPerimeter=0;" target="processed" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="an" style="endArrow=block;endFill=1;endSize=5;html=1;rounded=0;strokeColor=#3d4842;strokeWidth=1.4;dashed=1;dashPattern=4 3;exitX=0.0000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" target="days" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="move" style="endArrow=block;endFill=1;endSize=5;html=1;rounded=0;strokeColor=#3d4842;strokeWidth=1.4;exitX=1.0000;exitY=0.1733;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" target="fs" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="move" style="endArrow=block;endFill=1;endSize=5;html=1;rounded=0;strokeColor=#3d4842;strokeWidth=1.4;exitX=1.0000;exitY=0.9067;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" target="sp" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="fs" style="endArrow=block;endFill=1;endSize=5;html=1;rounded=0;strokeColor=#3d4842;strokeWidth=1.4;dashed=1;dashPattern=4 3;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.9474;entryDx=0;entryDy=0;entryPerimeter=0;" target="del" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="sp" style="endArrow=block;endFill=1;endSize=5;html=1;rounded=0;strokeColor=#3d4842;strokeWidth=1.4;dashed=1;dashPattern=4 3;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.2990;entryDx=0;entryDy=0;entryPerimeter=0;" target="insp" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="host" style="endArrow=block;endFill=1;endSize=5;html=1;rounded=0;strokeColor=#3d4842;strokeWidth=1.4;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" target="pipe" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="131" y="66" />
+              <mxPoint x="1130" y="66" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="host" style="endArrow=block;endFill=1;endSize=5;html=1;rounded=0;strokeColor=#3d4842;strokeWidth=1.4;dashed=1;dashPattern=4 3;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;" target="dash" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="131" y="546" />
+              <mxPoint x="1130" y="546" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l1" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10px&quot; color=&quot;#5d6862&quot;&gt;4 remove&lt;/font&gt;" vertex="1">
+          <mxGeometry height="15" width="48" x="254" y="307" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10px&quot; color=&quot;#5d6862&quot;&gt;1 copy&lt;/font&gt;" vertex="1">
+          <mxGeometry height="15" width="36" x="260" y="413" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10px&quot; color=&quot;#5d6862&quot;&gt;3 UPDATE&lt;/font&gt;" vertex="1">
+          <mxGeometry height="15" width="48" x="746" y="313" as="geometry" />
+        </mxCell>
+        <mxCell id="l4" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10px&quot; color=&quot;#5d6862&quot;&gt;on_deleted, after step 4&lt;/font&gt;" vertex="1">
+          <mxGeometry height="15" width="150" x="560" y="49" as="geometry" />
+        </mxCell>
+        <mxCell id="l5" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10px&quot; color=&quot;#5d6862&quot;&gt;read the moved image (mounted, ro)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="15" width="210" x="530" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="k0" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#FFEDED;strokeColor=#8A3F3C;strokeWidth=1.3;" value="" vertex="1">
+          <mxGeometry height="14" width="14" x="0" y="592" as="geometry" />
+        </mxCell>
+        <mxCell id="kt0" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:12px&quot; color=&quot;#5d6862&quot;&gt;host machine&lt;/font&gt;" vertex="1">
+          <mxGeometry height="18" width="90" x="20" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="k1" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e3f3ee;strokeColor=#1f8a74;strokeWidth=1.3;" value="" vertex="1">
+          <mxGeometry height="14" width="14" x="120" y="592" as="geometry" />
+        </mxCell>
+        <mxCell id="kt1" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:12px&quot; color=&quot;#5d6862&quot;&gt;sentinel-rat-pipeline / move-images&lt;/font&gt;" vertex="1">
+          <mxGeometry height="18" width="215" x="140" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="k2" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e6eef7;strokeColor=#2f6fb0;strokeWidth=1.3;" value="" vertex="1">
+          <mxGeometry height="14" width="14" x="365" y="592" as="geometry" />
+        </mxCell>
+        <mxCell id="kt2" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:12px&quot; color=&quot;#5d6862&quot;&gt;db&lt;/font&gt;" vertex="1">
+          <mxGeometry height="18" width="40" x="385" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="k3" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#efe8f8;strokeColor=#7a4fb3;strokeWidth=1.3;" value="" vertex="1">
+          <mxGeometry height="14" width="14" x="435" y="592" as="geometry" />
+        </mxCell>
+        <mxCell id="kt3" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:12px&quot; color=&quot;#5d6862&quot;&gt;sentinel-rat-dashboard&lt;/font&gt;" vertex="1">
+          <mxGeometry height="18" width="130" x="455" y="590" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
