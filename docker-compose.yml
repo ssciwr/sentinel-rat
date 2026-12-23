@@ -183,6 +183,50 @@ services:
     networks:
       - sentinel-rat-net
 
+  # Moves images out of the watch folder every month, on MOVE_IMAGES_DAY at
+  # MOVE_IMAGES_TIME (in ANALYSIS_TZ), to the processed folder, which has the same
+  # structure. An analysis day of a camera is moved as a whole, once its images were
+  # analyzed at least KEEP_ANALYZED_DAYS ago (see the README of sentinel-rat-pipeline).
+  # It reuses the pipeline image. To move the images that are due now instead:
+  #   docker compose run --rm move-images --once
+  move-images:
+    image: sentinel-rat-pipeline:${IMAGE_TAG:-local}
+    entrypoint: ["python", "-m", "sentinel_rat_pipeline.move_images"]
+    # both writable: images are copied to the processed folder, then removed from the
+    # watch folder
+    volumes:
+      - ${WATCH_FOLDER_HOST:-../watched-images}:${WATCH_FOLDER_DOCKER:-/data/images}
+      - ${PROCESSED_FOLDER_HOST:-../processed-images}:${PROCESSED_FOLDER_DOCKER:-/data/processed}
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      WATCH_FOLDER_DOCKER: ${WATCH_FOLDER_DOCKER:-/data/images}
+      PROCESSED_FOLDER_DOCKER: ${PROCESSED_FOLDER_DOCKER:-/data/processed}
+      MOVE_IMAGES_DAY: ${MOVE_IMAGES_DAY:-15}
+      MOVE_IMAGES_TIME: ${MOVE_IMAGES_TIME:-13:00}
+      KEEP_ANALYZED_DAYS: ${KEEP_ANALYZED_DAYS:-45}
+      # the boundary of an analysis day, the same as for daily-analysis
+      ANALYSIS_TZ: ${ANALYSIS_TZ:-Europe/Berlin}
+      ANALYSIS_TIME: ${ANALYSIS_TIME:-12:00}
+      # exists until a run fails, so a failed run shows as unhealthy (see health.py
+      # of sentinel-rat-pipeline)
+      HEALTH_FILE: /tmp/healthy
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/healthy"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      # the check of the folders at startup comes first
+      start_period: 30s
+    depends_on:
+      db:
+        condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    logging: *limited-logs
+    networks:
+      - sentinel-rat-net
+
   sentinel-rat-dashboard:
     build:
       context: ../sentinel-rat-dashboard
@@ -191,9 +235,12 @@ services:
     ports:
       - "${DASHBOARD_PORT:-8501}:3838"
     # the same watch folder as sentinel-rat-pipeline, read-only: the dashboard only
-    # shows the images, whose paths in the database are relative to this folder
+    # shows the images, whose paths in the database are relative to this folder.
+    # The processed folder must have the same path as in move-images, since the
+    # database has the full path of moved images
     volumes:
       - ${WATCH_FOLDER_HOST:-../watched-images}:${WATCH_FOLDER_DOCKER:-/data/images}:ro
+      - ${PROCESSED_FOLDER_HOST:-../processed-images}:${PROCESSED_FOLDER_DOCKER:-/data/processed}:ro
     environment:
       DATABASE_URL: ${DATABASE_URL}
       WATCH_FOLDER_DOCKER: ${WATCH_FOLDER_DOCKER:-/data/images}
