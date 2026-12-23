@@ -5,16 +5,18 @@
 # Starts a separate test stack (own project, image tag, ports, database and watch
 # folder, so a running stack on the same machine is not touched), puts one image
 # into the watch folder and checks that it flows through every service:
-#   ML pipeline -> pipeline -> database -> daily analysis, and the dashboard is up.
+#   ML pipeline -> pipeline -> database -> daily analysis -> move images, and the
+#   dashboard is up.
 # The test stack is removed at the end, also when a check fails.
 #
 # Usage (from the sentinel-rat directory, next to the other sentinel-rat repos):
 #   ./smoke_test.sh          # build, test, clean up
 #   ./smoke_test.sh --keep   # keep the test stack running afterwards, for debugging
 #   ./smoke_test.sh --editable ../sentinel-rat-dashboard
-#       # the pipeline and daily-analysis services use the dashboard package of this
-#       # checkout (its current working tree) instead of the one installed in the
-#       # pipeline image from GitHub, e.g. to test with unmerged dashboard changes
+#       # the pipeline, daily-analysis and move-images services use the dashboard
+#       # package of this checkout (its current working tree) instead of the one
+#       # installed in the pipeline image from GitHub, e.g. to test with unmerged
+#       # dashboard changes
 #
 # The ML pipeline runs its real default models. They are downloaded on the first run
 # (about 1 GB) and kept for the next ones, in ../sentinel-rat-models if it exists, else
@@ -86,11 +88,12 @@ mkdir -p "$MODELS_DIR"
 # such as the home directory
 WORK_DIR=$(mktemp -d "$PWD/.smoke_test.XXXXXX")
 WATCH_DIR="$WORK_DIR/watched-images"
+PROCESSED_DIR="$WORK_DIR/processed-images"
 ENV_FILE="$WORK_DIR/test.env"
 # the camera folder exists before the stack starts, like on a server
-mkdir -p "$WATCH_DIR/$CAMERA"
+mkdir -p "$WATCH_DIR/$CAMERA" "$PROCESSED_DIR"
 # readable by the user in the containers
-chmod 755 "$WORK_DIR" "$WATCH_DIR" "$WATCH_DIR/$CAMERA"
+chmod 755 "$WORK_DIR" "$WATCH_DIR" "$WATCH_DIR/$CAMERA" "$PROCESSED_DIR"
 
 # the defaults of .env.example, then the overrides of the test stack (later wins)
 cp .env.example "$ENV_FILE"
@@ -103,7 +106,13 @@ ML_PIPELINE_PORT=${SMOKE_ML_PIPELINE_PORT:-18000}
 PIPELINE_PORT=${SMOKE_PIPELINE_PORT:-18001}
 DASHBOARD_PORT=${SMOKE_DASHBOARD_PORT:-18501}
 WATCH_FOLDER_HOST=$WATCH_DIR
+PROCESSED_FOLDER_HOST=$PROCESSED_DIR
 MODELS_FOLDER_HOST=$MODELS_DIR
+# the image can be moved right after the daily analysis
+KEEP_ANALYZED_DAYS=0
+# the strictest setting for moved images: the watcher sees a moved image as deleted, but
+# must not delete its results
+FORCE_DELETE_IMAGE_IN_DB=true
 BATCH_WINDOW_SECONDS=2
 # shorter than TIMEOUT: if the ML pipeline is too slow, sentinel-rat-pipeline gives up
 # and logs the reason before this test fails and prints the logs
@@ -131,6 +140,7 @@ services:
     environment:
       PYTHONPATH: /editable:/workflow/src
   daily-analysis: *editable-dashboard
+  move-images: *editable-dashboard
 EOF
   COMPOSE_FILES+=(-f "$OVERRIDE_FILE")
 fi
@@ -199,9 +209,23 @@ wait_for_sql() {
   fail "$description (expected '$expected', got '$result' after ${TIMEOUT}s)"
 }
 
+# wait until the logs of a service contain the text, or fail
+wait_for_log() {
+  local description=$1 service=$2 text=$3 logs
+  for ((i = 0; i < TIMEOUT; i += 2)); do
+    logs=$(compose logs --no-color "$service" 2>/dev/null || true)
+    if grep -qF "$text" <<< "$logs"; then
+      pass "$description"
+      return
+    fi
+    sleep 2
+  done
+  fail "$description ('$text' not in the logs of $service after ${TIMEOUT}s)"
+}
+
 # --- show which dashboard code is being used ---
 if [ -n "$DASHBOARD_SRC" ]; then
-  step "Using the dashboard package of $DASHBOARD_SRC/dashboard in sentinel-rat-pipeline and daily-analysis"
+  step "Using the dashboard package of $DASHBOARD_SRC/dashboard in sentinel-rat-pipeline, daily-analysis and move-images"
   echo "    $(git -C "$DASHBOARD_SRC" log -1 --format='%D, commit %h' 2>/dev/null || echo 'not a git checkout')"
   # only the Python files of the mounted folder count; it also holds the R code of
   # the dashboard app, which the pipeline doesn't use (in git pathspecs, * also
@@ -282,6 +306,50 @@ wait_for_sql "daily results match the stored species (taxonomy id|events|max_n|c
   "$EXPECTED_EVENTS"
 wait_for_sql "image marked as analyzed" \
   "SELECT count(*) FROM image_capture WHERE analyzed_at IS NOT NULL" "1"
+
+step "Moving the image out of the watch folder"
+
+WATCHED_IMAGE="$WATCH_DIR/$CAMERA/$IMAGE_NAME"
+PROCESSED_IMAGE="$PROCESSED_DIR/$CAMERA/$IMAGE_NAME"
+# the path of the moved image inside the containers, as stored in the database
+STORED_PATH="/data/processed/$CAMERA/$IMAGE_NAME"
+
+# number of detections before the move, to compare with later
+DETECTIONS=$(sql "SELECT count(*) FROM object_detection")
+
+# 1. move the image
+compose run --rm move-images --once || fail "move-images exited with an error"
+pass "move-images exited with 0"
+
+# 2. the file is gone from the watch folder, and unchanged in the processed folder
+[ ! -e "$WATCHED_IMAGE" ] || fail "the image is still in the watch folder"
+
+cmp "$TEST_IMAGE" "$PROCESSED_IMAGE" ||
+  fail "the image is not in the processed folder, or was changed"
+
+pass "image moved to the same sub-folder of the processed folder"
+
+# 3. the database has the new status and path
+wait_for_sql "image marked as moved, with its new path" \
+  "SELECT file_status || '|' || stored_path FROM image_capture
+   WHERE image_path = '$CAMERA/$IMAGE_NAME'" \
+  "moved|$STORED_PATH"
+
+# 4. the watcher sees the move as a deletion, but must keep the detections
+wait_for_log "watcher noticed that the image left the watch folder" \
+  sentinel-rat-pipeline "Delete issued for $CAMERA/$IMAGE_NAME"
+
+wait_for_sql "detections of the moved image kept" \
+  "SELECT count(*) FROM object_detection d
+   JOIN image_capture i ON i.id = d.image_capture_id
+   WHERE i.file_status = 'moved'" \
+  "$DETECTIONS"
+
+# 5. the dashboard can read the file at its new path
+compose exec -T sentinel-rat-dashboard test -r "$STORED_PATH" ||
+  fail "the dashboard can't read the moved image"
+
+pass "dashboard can read the moved image"
 
 step "Checking that the dashboard responds"
 for ((i = 0; i < TIMEOUT; i += 2)); do
